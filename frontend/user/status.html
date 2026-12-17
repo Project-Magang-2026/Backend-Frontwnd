@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Status Pemasangan | Mi-Media</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Script Tema Global -->
+    <script>
+        (function () {
+            const STORAGE_KEY = "mimedia-theme";
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved === "dark" || saved === "light") return saved;
+                } catch (e) { }
+                return "light";
+            }
+            function syncBtn(theme) {
+                const btn = document.getElementById("theme-toggle-btn");
+                if (!btn) return;
+                btn.setAttribute("aria-checked", String(theme === "dark"));
+            }
+            function applyTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) { }
+                syncBtn(theme);
+            }
+            applyTheme(getTheme());
+            document.addEventListener("DOMContentLoaded", function () {
+                syncBtn(getTheme());
+            });
+            document.addEventListener("click", function (e) {
+                const btn = e.target.closest("#theme-toggle-btn");
+                if (!btn) return;
+                const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                applyTheme(next);
+            });
+        })();
+    </script>
+
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/status.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: {
+                preflight: false,
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Navbar Sticky -->
+        <header id="main-header" class="sticky top-2 z-50 w-full mb-2 px-0 anim-enter">
+            <div class="flex flex-wrap items-center justify-between w-full gap-2 min-h-[42px]">
+                <div class="relative z-20 flex items-center justify-start shrink-0">
+                    <a href="../index.html" id="brand-logo-trigger" aria-label="Menu Mi-Media"
+                        class="brand-logo inline-flex items-center no-underline transition-transform duration-200 hover:scale-[1.02] active:scale-95">
+                        <img src="../assets/logo-mimedia.png" alt="Logo Mi-Media"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                        <span class="brand-fallback" style="display:none;">Mi-<span>Media</span></span>
+                    </a>
+                </div>
+
+                <!-- Tombol Toggle Day / Night Mode -->
+                <button type="button" id="theme-toggle-btn" role="switch" aria-checked="false"
+                    aria-label="Ganti Mode Siang atau Malam" class="theme-pill-switch ml-auto sm:ml-2 sm:order-3">
+                    <span class="theme-label theme-label-day"></span>
+                    <span class="theme-label theme-label-night"></span>
+                    <span class="theme-knob" aria-hidden="true">
+                        <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.85" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="4.2" />
+                            <line x1="12" y1="2.6" x2="12" y2="5.2" />
+                            <line x1="12" y1="18.8" x2="12" y2="21.4" />
+                            <line x1="2.6" y1="12" x2="5.2" y2="12" />
+                            <line x1="18.8" y1="12" x2="21.4" y2="12" />
+                            <line x1="5.35" y1="5.35" x2="7.2" y2="7.2" />
+                            <line x1="16.8" y1="16.8" x2="18.65" y2="18.65" />
+                            <line x1="16.8" y1="7.2" x2="18.65" y2="5.35" />
+                            <line x1="5.35" y1="18.65" x2="7.2" y2="16.8" />
+                        </svg>
+                        <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11.5 5.8A7 7 0 1 0 17.8 15.6A5.6 5.6 0 0 1 11.5 5.8Z" />
+                            <path
+                                d="M14.8 7.9L15.45 9.55L17.1 10.2L15.45 10.85L14.8 12.5L14.15 10.85L12.5 10.2L14.15 9.55Z" />
+                            <path
+                                d="M18.0 5.0L18.45 6.25L19.7 6.7L18.45 7.15L18.0 8.4L17.55 7.15L16.3 6.7L17.55 6.25Z" />
+                        </svg>
+                    </span>
+                </button>
+
+                <div id="mobile-nav-collapse"
+                    class="w-full sm:order-2 grid grid-rows-[0fr] opacity-0 pointer-events-none transition-all duration-300 ease-out sm:w-auto sm:ml-auto sm:block sm:opacity-100 sm:pointer-events-auto">
+                    <div class="overflow-hidden min-h-0 sm:overflow-visible">
+                        <nav id="floating-nav-pill"
+                            class="w-full mb-1 sm:mb-0 grid grid-cols-4 items-center gap-1 p-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-full shadow-sm sm:w-auto sm:flex sm:gap-2 lg:gap-3 sm:px-3 lg:px-4 sm:py-1.5 sm:shadow-md">
+                            <a href="../index.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-medium text-slate-600 hover:text-[#1e227a] hover:bg-slate-100 no-underline whitespace-nowrap transition-all duration-200">
+                                Home
+                            </a>
+                            <a href="paket.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-medium text-slate-600 hover:text-[#1e227a] hover:bg-slate-100 no-underline whitespace-nowrap transition-all duration-200">
+                                Paket
+                            </a>
+                            <a href="registrasi.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-medium text-slate-600 hover:text-[#1e227a] hover:bg-slate-100 no-underline whitespace-nowrap transition-all duration-200">
+                                Registrasi
+                            </a>
+                            <a href="status.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-semibold bg-[#1e227a] text-white no-underline whitespace-nowrap shadow-sm transition-all duration-200">
+                                Cek Status
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kartu Utama Cek Status -->
+        <section class="card status-card-shell anim-enter anim-d1">
+            <div class="status-container">
+                <div class="section-head">
+                    <h2>Cek Status Pemasangan</h2>
+                    <p>Masukkan <strong>ID Registrasi</strong> (contoh: <span class="code-sample">REG-123456</span>)
+                        atau <strong>No. HP / WhatsApp</strong> yang terdaftar.</p>
+                </div>
+
+                <form id="check-status-form" class="status-search-box" novalidate>
+                    <div class="form-group">
+                        <label for="query-input">ID Registrasi atau No. HP / WhatsApp</label>
+                        <div class="search-row">
+                            <div class="input-box">
+                                <i class="ri-search-line input-icon"></i>
+                                <input type="text" id="query-input" placeholder="Contoh: REG-123456 atau 081234567890"
+                                    required>
+                            </div>
+                            <button type="submit" id="btn-cek" class="btn-primary btn-search">
+                                <i class="ri-search-eye-line"></i> Cek Status
+                            </button>
+                        </div>
+
+                        <!-- Verifikasi Keamanan Cloudflare Turnstile -->
+                        <div class="mt-3 flex flex-col items-start gap-1.5">
+                            <div id="cf-turnstile-container"></div>
+                            <input type="hidden" id="turnstile-token" name="cf-turnstile-response" value="">
+                            <p id="turnstile-error" class="text-xs font-medium text-red-500 hidden m-0">
+                                Harap selesaikan verifikasi keamanan terlebih dahulu.
+                            </p>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="status-alert" class="alert-box hidden"></div>
+
+                <!-- Hasil Pencarian (Tersembunyi sampai tombol Cek Status diklik) -->
+                <div id="status-result" class="status-result hidden anim-enter">
+                    <!-- Tasklist 4 Tahap Pemasangan -->
+                    <div class="timeline tasklist-timeline" id="status-timeline">
+                        <!-- 1. Menunggu Jadwal -->
+                        <div class="timeline-step" data-step="1">
+                            <div class="step-dot" id="step-icon-1">
+                                <svg class="task-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                                    <path d="M21 3v5h-5" />
+                                    <polyline points="12 7 12 12 15 14" />
+                                </svg>
+                            </div>
+                            <div class="step-info">
+                                <strong>Menunggu Jadwal</strong>
+                                <span id="step-desc-1">Data pendaftaran diterima, menunggu persetujuan &amp; penjadwalan
+                                    admin.</span>
+                            </div>
+                            <div class="task-right">
+                                <span class="task-state-pill" id="step-pill-1">Menunggu</span>
+                                <span class="task-checkbox" id="step-check-1" aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Dijadwalkan -->
+                        <div class="timeline-step" data-step="2">
+                            <div class="step-dot" id="step-icon-2">
+                                <i class="ri-calendar-check-line"></i>
+                            </div>
+                            <div class="step-info">
+                                <strong>Dijadwalkan</strong>
+                                <span id="step-desc-2">Jadwal pemasangan &amp; tim teknisi lapangan telah ditetapkan
+                                    admin.</span>
+                            </div>
+                            <div class="task-right">
+                                <span class="task-state-pill" id="step-pill-2">Menunggu</span>
+                                <span class="task-checkbox" id="step-check-2" aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <!-- 3. Progres -->
+                        <div class="timeline-step" data-step="3">
+                            <div class="step-dot" id="step-icon-3">
+                                <svg class="task-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="spin-arrows">
+                                        <path d="M20.5 11A8.5 8.5 0 0 0 6.2 4.8" />
+                                        <polyline points="6 2.5 6 5.2 8.7 5.2" />
+                                        <path d="M3.5 13a8.5 8.5 0 0 0 14.3 6.2" />
+                                        <polyline points="18 21.5 18 18.8 15.3 18.8" />
+                                    </g>
+                                    <circle cx="12" cy="12" r="2.2" />
+                                    <path
+                                        d="M12 7.8v1.1M12 15.1v1.1M7.8 12h1.1M15.1 12h1.1M9 9l.8.8M14.2 14.2l.8.8M15 9l-.8.8M9.8 14.2l-.8.8" />
+                                </svg>
+                            </div>
+                            <div class="step-info">
+                                <strong>Progres</strong>
+                                <span id="step-desc-3">Teknisi lapangan sedang melakukan instalasi &amp; pengecekan
+                                    jaringan di lokasi.</span>
+                            </div>
+                            <div class="task-right">
+                                <span class="task-state-pill" id="step-pill-3">Menunggu</span>
+                                <span class="task-checkbox" id="step-check-3" aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Selesai -->
+                        <div class="timeline-step" data-step="4">
+                            <div class="step-dot" id="step-icon-4">
+                                <i class="ri-wifi-line"></i>
+                            </div>
+                            <div class="step-info">
+                                <strong>Selesai</strong>
+                                <span id="step-desc-4">Instalasi terverifikasi SOP dan layanan internet Mi-Media sudah
+                                    aktif.</span>
+                            </div>
+                            <div class="task-right">
+                                <span class="task-state-pill" id="step-pill-4">Menunggu</span>
+                                <span class="task-checkbox" id="step-check-4" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pembungkus 2 Kolom: Kiri Data Pelanggan, Kanan Jadwal & Hasil Instalasi -->
+                    <div class="result-bottom-grid">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span>Nama Pelanggan</span>
+                                <strong id="res-nama">-</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Tanggal Daftar</span>
+                                <strong id="res-tanggal">-</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Paket Layanan</span>
+                                <strong id="res-paket">-</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Alamat &amp; Titik Lokasi</span>
+                                <strong id="res-alamat">-</strong>
+                                <a href="#" target="_blank" id="res-maps" class="btn-open-gmaps">
+                                    Lihat Titik di Google Maps <i class="ri-external-link-line"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="schedule-section" class="schedule-box hidden">
+                            <div class="schedule-head">
+                                <span class="schedule-title">
+                                    <i class="ri-calendar-event-fill"></i> Jadwal Pemasangan &amp; Tim Teknisi
+                                </span>
+                                <span id="res-schedule-tag" class="schedule-approved-tag">
+                                    <i class="ri-checkbox-circle-fill"></i> Disetujui Admin
+                                </span>
+                            </div>
+
+                            <div class="schedule-grid">
+                                <div class="schedule-item">
+                                    <span><i class="ri-calendar-2-line"></i> Tanggal Pemasangan</span>
+                                    <strong id="res-jadwal-tanggal">-</strong>
+                                </div>
+                                <div class="schedule-item">
+                                    <span><i class="ri-time-line"></i> Jam Pemasangan</span>
+                                    <strong id="res-jadwal-jam">-</strong>
+                                </div>
+                                <div class="schedule-item schedule-item-full">
+                                    <span><i class="ri-team-line"></i> Tim Teknisi Lapangan</span>
+                                    <strong id="res-teknisi">-</strong>
+                                </div>
+                            </div>
+
+                            <div id="res-tech-meta" class="schedule-tech-meta hidden">
+                                <span id="res-odp-pill" class="tech-pill hidden">
+                                    <i class="ri-router-line"></i> <b id="res-odp">-</b>
+                                </span>
+                                <span id="res-redaman-pill" class="tech-pill hidden">
+                                    <i class="ri-signal-tower-line"></i> Redaman: <b id="res-redaman">-</b>
+                                </span>
+                                <span id="res-bayar-pill" class="tech-pill hidden">
+                                    <i class="ri-wallet-3-line"></i> <b id="res-bayar">-</b>
+                                </span>
+                            </div>
+
+                            <div id="res-catatan-box" class="schedule-note hidden">
+                                <span><i class="ri-file-text-line"></i> Catatan Teknis:</span>
+                                <p id="res-catatan-teknisi">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/status.js"></script>
+    <script>
+        const navCollapse = document.getElementById("mobile-nav-collapse");
+        const navPill = document.getElementById("floating-nav-pill");
+        const logoTrigger = document.getElementById("brand-logo-trigger");
+        let navHideTimer = null;
+
+        function bukaNavbarMobile() {
+            if (!navCollapse) return;
+            navCollapse.classList.remove("grid-rows-[0fr]", "opacity-0", "pointer-events-none");
+            navCollapse.classList.add("grid-rows-[1fr]", "opacity-100", "pointer-events-auto", "mt-2", "sm:mt-0");
+            clearTimeout(navHideTimer);
+            navHideTimer = setTimeout(tutupNavbarMobile, 4000);
+        }
+
+        function tutupNavbarMobile() {
+            if (!navCollapse) return;
+            navCollapse.classList.remove("grid-rows-[1fr]", "opacity-100", "pointer-events-auto", "mt-2", "sm:mt-0");
+            navCollapse.classList.add("grid-rows-[0fr]", "opacity-0", "pointer-events-none");
+        }
+
+        if (logoTrigger && navCollapse) {
+            logoTrigger.addEventListener("click", (e) => {
+                if (window.innerWidth < 640) {
+                    e.preventDefault();
+                    const sedangTerbuka = navCollapse.classList.contains("grid-rows-[1fr]");
+                    if (sedangTerbuka) {
+                        clearTimeout(navHideTimer);
+                        tutupNavbarMobile();
+                    } else {
+                        bukaNavbarMobile();
+                    }
+                }
+            });
+
+            document.addEventListener("click", (e) => {
+                if (window.innerWidth < 640 && !logoTrigger.contains(e.target) && !navCollapse.contains(e.target)) {
+                    clearTimeout(navHideTimer);
+                    tutupNavbarMobile();
+                }
+            });
+        }
+
+        window.addEventListener("scroll", () => {
+            if (!navPill) return;
+            navPill.classList.toggle("nav-scrolled", window.scrollY > 12);
+        }, { passive: true });
+
+        // Integrasi Cloudflare Turnstile (Anti-Bot + Sinkron Light/Dark Mode)
+        (function () {
+            let widgetId = null;
+            let currentToken = "";
+
+            function getTheme() {
+                return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            }
+
+            function setError(msg) {
+                const errEl = document.getElementById("turnstile-error");
+                if (!errEl) return;
+                if (msg) {
+                    errEl.textContent = msg;
+                    errEl.classList.remove("hidden");
+                } else {
+                    errEl.classList.add("hidden");
+                }
+            }
+
+            function setToken(token) {
+                currentToken = token || "";
+                const hiddenInput = document.getElementById("turnstile-token");
+                if (hiddenInput) hiddenInput.value = currentToken;
+            }
+
+            window.getTurnstileToken = function () {
+                return currentToken;
+            };
+
+            window.resetTurnstileWidget = function () {
+                setToken("");
+                if (window.turnstile && widgetId !== null) {
+                    window.turnstile.reset(widgetId);
+                }
+            };
+
+            function renderWidget() {
+                const container = document.getElementById("cf-turnstile-container");
+                if (!container || !window.turnstile) return;
+
+                if (widgetId !== null) {
+                    try { window.turnstile.remove(widgetId); } catch (e) { }
+                    widgetId = null;
+                }
+                setToken("");
+
+                const siteKey = (typeof CLOUDFLARE_TURNSTILE_SITE_KEY !== "undefined" && CLOUDFLARE_TURNSTILE_SITE_KEY)
+                    ? CLOUDFLARE_TURNSTILE_SITE_KEY
+                    : "1x00000000000000000000AA";
+
+                widgetId = window.turnstile.render(container, {
+                    sitekey: siteKey,
+                    theme: getTheme(),
+                    language: "id",
+                    callback: function (token) {
+                        setToken(token);
+                        setError("");
+                    },
+                    "expired-callback": function () {
+                        setToken("");
+                        setError("Sesi verifikasi keamanan habis, silakan verifikasi ulang.");
+                    },
+                    "error-callback": function () {
+                        setToken("");
+                        setError("Verifikasi keamanan gagal dimuat. Coba muat ulang halaman.");
+                    }
+                });
+            }
+
+            window.onTurnstileApiLoad = renderWidget;
+
+            let lastTheme = getTheme();
+            const themeObserver = new MutationObserver(function () {
+                const nextTheme = getTheme();
+                if (nextTheme !== lastTheme) {
+                    lastTheme = nextTheme;
+                    renderWidget();
+                }
+            });
+            themeObserver.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ["data-theme"]
+            });
+
+            // Cegah pencarian status sebelum CAPTCHA terverifikasi
+            const statusForm = document.getElementById("check-status-form");
+            if (statusForm) {
+                statusForm.addEventListener("submit", function (e) {
+                    if (!currentToken) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        setError("Harap selesaikan verifikasi keamanan terlebih dahulu.");
+                    }
+                }, true);
+            }
+        })();
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileApiLoad" async
+        defer></script>
+</body>
+
+</html>

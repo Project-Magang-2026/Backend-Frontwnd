@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paket Internet | Mi-Media</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Script Tema Global -->
+    <script>
+        (function () {
+            const STORAGE_KEY = "mimedia-theme";
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved === "dark" || saved === "light") return saved;
+                } catch (e) { }
+                return "light";
+            }
+            function syncBtn(theme) {
+                const btn = document.getElementById("theme-toggle-btn");
+                if (!btn) return;
+                btn.setAttribute("aria-checked", String(theme === "dark"));
+            }
+            function applyTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) { }
+                syncBtn(theme);
+            }
+            applyTheme(getTheme());
+            document.addEventListener("DOMContentLoaded", function () {
+                syncBtn(getTheme());
+            });
+            document.addEventListener("click", function (e) {
+                const btn = e.target.closest("#theme-toggle-btn");
+                if (!btn) return;
+                const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                applyTheme(next);
+            });
+        })();
+    </script>
+
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/paket.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: {
+                preflight: false,
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Navbar Sticky -->
+        <header id="main-header" class="sticky top-2 z-50 w-full mb-2 px-0 anim-enter">
+            <div class="flex flex-wrap items-center justify-between w-full gap-2 min-h-[42px]">
+                <div class="relative z-20 flex items-center justify-start shrink-0">
+                    <a href="../index.html" id="brand-logo-trigger" aria-label="Menu Mi-Media"
+                        class="brand-logo inline-flex items-center no-underline transition-transform duration-200 hover:scale-[1.02] active:scale-95">
+                        <img src="../assets/logo-mimedia.png" alt="Logo Mi-Media"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                        <span class="brand-fallback" style="display:none;">Mi-<span>Media</span></span>
+                    </a>
+                </div>
+
+                <!-- Tombol Toggle Day / Night Mode -->
+                <button type="button" id="theme-toggle-btn" role="switch" aria-checked="false"
+                    aria-label="Ganti Mode Siang atau Malam" class="theme-pill-switch ml-auto sm:ml-2 sm:order-3">
+                    <span class="theme-label theme-label-day"></span>
+                    <span class="theme-label theme-label-night"></span>
+                    <span class="theme-knob" aria-hidden="true">
+                        <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.85" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="4.2" />
+                            <line x1="12" y1="2.6" x2="12" y2="5.2" />
+                            <line x1="12" y1="18.8" x2="12" y2="21.4" />
+                            <line x1="2.6" y1="12" x2="5.2" y2="12" />
+                            <line x1="18.8" y1="12" x2="21.4" y2="12" />
+                            <line x1="5.35" y1="5.35" x2="7.2" y2="7.2" />
+                            <line x1="16.8" y1="16.8" x2="18.65" y2="18.65" />
+                            <line x1="16.8" y1="7.2" x2="18.65" y2="5.35" />
+                            <line x1="5.35" y1="18.65" x2="7.2" y2="16.8" />
+                        </svg>
+                        <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11.5 5.8A7 7 0 1 0 17.8 15.6A5.6 5.6 0 0 1 11.5 5.8Z" />
+                            <path
+                                d="M14.8 7.9L15.45 9.55L17.1 10.2L15.45 10.85L14.8 12.5L14.15 10.85L12.5 10.2L14.15 9.55Z" />
+                            <path
+                                d="M18.0 5.0L18.45 6.25L19.7 6.7L18.45 7.15L18.0 8.4L17.55 7.15L16.3 6.7L17.55 6.25Z" />
+                        </svg>
+                    </span>
+                </button>
+
+                <div id="mobile-nav-collapse"
+                    class="w-full sm:order-2 grid grid-rows-[0fr] opacity-0 pointer-events-none transition-all duration-300 ease-out sm:w-auto sm:ml-auto sm:block sm:opacity-100 sm:pointer-events-auto">
+                    <div class="overflow-hidden min-h-0 sm:overflow-visible">
+                        <nav id="floating-nav-pill"
+                            class="w-full mb-1 sm:mb-0 grid grid-cols-4 items-center gap-1 p-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-full shadow-sm sm:w-auto sm:flex sm:gap-2 lg:gap-3 sm:px-3 lg:px-4 sm:py-1.5 sm:shadow-md">
+                            <a href="../index.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-medium text-slate-600 hover:text-[#1e227a] hover:bg-slate-100 no-underline whitespace-nowrap transition-all duration-200">
+                                Home
+                            </a>
+                            <a href="paket.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-semibold bg-[#1e227a] text-white no-underline whitespace-nowrap shadow-sm transition-all duration-200">
+                                Paket
+                            </a>
+                            <a href="registrasi.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-medium text-slate-600 hover:text-[#1e227a] hover:bg-slate-100 no-underline whitespace-nowrap transition-all duration-200">
+                                Registrasi
+                            </a>
+                            <a href="status.html"
+                                class="flex items-center justify-center text-center px-1.5 sm:px-4 lg:px-5 py-1.5 rounded-full text-[11px] sm:text-xs lg:text-sm font-medium text-slate-600 hover:text-[#1e227a] hover:bg-slate-100 no-underline whitespace-nowrap transition-all duration-200">
+                                Cek Status
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kartu Utama Halaman Paket -->
+        <section class="card anim-enter anim-d1">
+            <div class="paket-page-wrap">
+                <div class="section-center-head anim-enter anim-d2">
+                    <span class="service-pill">
+                        <i class="ri-router-line"></i> Pilihan Paket Internet
+                    </span>
+                    <h2>Pilih kecepatan sesuai <span class="text-accent">kebutuhan Anda</span></h2>
+                    <p>Semua paket menggunakan jaringan 100% Fiber Optic tanpa batas kuota (Unlimited) dengan dukungan
+                        teknis lokal.</p>
+                </div>
+
+                <!-- Kosong di awal, diisi otomatis dari API backend -->
+                <div class="paket-grid-4 anim-enter anim-d3" id="paket-list"></div>
+
+                <!-- Catatan Bawah Paket -->
+                <div class="paket-info-bar anim-enter anim-d4">
+                    <span>
+                        <i class="ri-shield-check-fill"></i>
+                        Gratis survei titik lokasi dan pengecekan jaringan ODP sebelum instalasi dilakukan.
+                    </span>
+                    <a href="status.html">Cek Status Pemasangan <i class="ri-arrow-right-up-line"></i></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/promo-popup.js"></script>
+    <script>
+        const navCollapse = document.getElementById("mobile-nav-collapse");
+        const navPill = document.getElementById("floating-nav-pill");
+        const logoTrigger = document.getElementById("brand-logo-trigger");
+        let navHideTimer = null;
+
+        function bukaNavbarMobile() {
+            if (!navCollapse) return;
+            navCollapse.classList.remove("grid-rows-[0fr]", "opacity-0", "pointer-events-none");
+            navCollapse.classList.add("grid-rows-[1fr]", "opacity-100", "pointer-events-auto", "mt-2", "sm:mt-0");
+            clearTimeout(navHideTimer);
+            navHideTimer = setTimeout(tutupNavbarMobile, 4000);
+        }
+
+        function tutupNavbarMobile() {
+            if (!navCollapse) return;
+            navCollapse.classList.remove("grid-rows-[1fr]", "opacity-100", "pointer-events-auto", "mt-2", "sm:mt-0");
+            navCollapse.classList.add("grid-rows-[0fr]", "opacity-0", "pointer-events-none");
+        }
+
+        if (logoTrigger && navCollapse) {
+            logoTrigger.addEventListener("click", (e) => {
+                if (window.innerWidth < 640) {
+                    e.preventDefault();
+                    const sedangTerbuka = navCollapse.classList.contains("grid-rows-[1fr]");
+                    if (sedangTerbuka) {
+                        clearTimeout(navHideTimer);
+                        tutupNavbarMobile();
+                    } else {
+                        bukaNavbarMobile();
+                    }
+                }
+            });
+
+            document.addEventListener("click", (e) => {
+                if (window.innerWidth < 640 && !logoTrigger.contains(e.target) && !navCollapse.contains(e.target)) {
+                    clearTimeout(navHideTimer);
+                    tutupNavbarMobile();
+                }
+            });
+        }
+
+        window.addEventListener("scroll", () => {
+            if (!navPill) return;
+            navPill.classList.toggle("nav-scrolled", window.scrollY > 12);
+        }, { passive: true });
+
+        function escapeHtmlPaket(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function formatKecepatanPaket(pkg) {
+            const explicitLabel = String(pkg.speedLabel || pkg.speed_label || "").trim();
+            if (explicitLabel) return explicitLabel;
+
+            const rawSpeed = String(pkg.speed ?? "").trim();
+            if (/gbps|mbps/i.test(rawSpeed)) return rawSpeed;
+
+            const numericMbps = parseFloat(rawSpeed.replace(",", "."));
+            if (!isNaN(numericMbps) && numericMbps > 0) {
+                if (numericMbps >= 1000) {
+                    const gbps = Number((numericMbps / 1000).toFixed(2));
+                    return `${gbps} Gbps`;
+                }
+                return `${numericMbps} Mbps`;
+            }
+            return String(pkg.name || "-").trim();
+        }
+
+        async function muatDaftarPaket() {
+            const container = document.getElementById("paket-list");
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="paket-card-item" style="grid-column: 1 / -1; text-align: center;">
+                    <p class="pk-tagline" style="border: none; margin: 0; padding: 0;">Memuat daftar paket internet...</p>
+                </div>
+            `;
+
+            try {
+                const baseUrl = (typeof API_BASE_URL !== "undefined"
+                    ? API_BASE_URL
+                    : "https://revisi-project.onrender.com").replace(/\/$/, "");
+
+                const res = await fetch(`${baseUrl}/api/packages`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                const json = await res.json();
+                const packages = Array.isArray(json.data) ? json.data : [];
+
+                if (packages.length === 0) {
+                    container.innerHTML = `
+                        <div class="paket-card-item" style="grid-column: 1 / -1; text-align: center;">
+                            <p class="pk-tagline" style="border: none; margin: 0; padding: 0;">Belum ada paket internet yang tersedia saat ini.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = packages.map((pkg) => {
+                    const isPopular = Boolean(pkg.isPopular || pkg.is_popular);
+                    const speedLabel = escapeHtmlPaket(formatKecepatanPaket(pkg));
+                    const priceFormatted = Number(pkg.price || 0).toLocaleString("id-ID");
+                    const badgeLabel = escapeHtmlPaket(pkg.name || (isPopular ? "Populer" : "Fiber"));
+                    const descText = escapeHtmlPaket(
+                        pkg.description || "Koneksi 100% Fiber Optic stabil tanpa batas kuota."
+                    );
+                    const paramTarget = encodeURIComponent(pkg.id || pkg.speedLabel || pkg.speed || pkg.name || "");
+
+                    const rawFeatures = Array.isArray(pkg.features)
+                        ? pkg.features.map((f) => String(f ?? "").trim()).filter(Boolean)
+                        : [];
+
+                    const featureItems = rawFeatures.length > 0
+                        ? rawFeatures
+                        : [
+                            "Kuota Unlimited tanpa FUP",
+                            "100% Kabel Fiber Optic",
+                            "Gratis penjadwalan survei"
+                        ];
+
+                    const featuresHtml = featureItems
+                        .map((item) => `<li><i class="ri-check-line"></i> ${escapeHtmlPaket(item)}</li>`)
+                        .join("");
+
+                    return `
+                        <div class="paket-card-item${isPopular ? " popular" : ""}">
+                            ${isPopular ? '<span class="tag-popular">Paling Favorit</span>' : ""}
+                            <div>
+                                <div class="pk-header">
+                                    <span class="pk-badge${isPopular ? " navy" : ""}">${badgeLabel}</span>
+                                    <span class="pk-survei"><i class="ri-map-pin-2-line"></i> Survei Gratis</span>
+                                </div>
+                                <div class="pk-speed">${speedLabel}</div>
+                                <div class="pk-price">Rp ${priceFormatted}<span>/bln</span></div>
+                                <p class="pk-tagline">${descText}</p>
+                                <ul class="pk-features">
+                                    ${featuresHtml}
+                                </ul>
+                            </div>
+                            <a href="registrasi.html?paket=${paramTarget}" class="btn-paket-select${isPopular ? " primary" : ""}">
+                                Pilih Paket <i class="ri-arrow-right-line"></i>
+                            </a>
+                        </div>
+                    `;
+                }).join("");
+            } catch (err) {
+                console.error("Gagal memuat paket dari server:", err);
+                container.innerHTML = `
+                    <div class="paket-card-item" style="grid-column: 1 / -1; text-align: center;">
+                        <p class="pk-tagline" style="border: none; margin: 0; padding: 0;">Gagal memuat daftar paket dari server. Silakan muat ulang halaman.</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", muatDaftarPaket);
+    </script>
+</body>
+
+</html>

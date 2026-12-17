@@ -1,0 +1,4510 @@
+=== BACKEND-MITRA-MEDIA FILE LIST ===
+- backend-mitra-media/.gitignore
+- backend-mitra-media/go.mod
+- backend-mitra-media/go.sum
+- backend-mitra-media/main.go
+- backend-mitra-media/procfile
+- backend-mitra-media/run-backend.sh
+- backend-mitra-media/config/firebase.go
+- backend-mitra-media/handlers/auth_handler.go
+- backend-mitra-media/handlers/customer_handler.go
+- backend-mitra-media/handlers/package_handler.go
+- backend-mitra-media/handlers/poster_handler.go
+- backend-mitra-media/handlers/upload_handler.go
+- backend-mitra-media/models/customer.go
+- backend-mitra-media/models/package.go
+- backend-mitra-media/models/poster.go
+- backend-mitra-media/models/user.go
+- backend-mitra-media/services/auth_service.go
+- backend-mitra-media/services/customer_service.go
+- backend-mitra-media/services/notification_service.go
+- backend-mitra-media/services/package_services.go
+- backend-mitra-media/services/poster_service.go
+
+================================================================================
+FILE: backend-mitra-media/.gitignore
+================================================================================
+# .gitignore
+serviceAccountKey.json
+.env
+*.exe
+*.log
+
+================================================================================
+FILE: backend-mitra-media/go.mod
+================================================================================
+module backend-mitra-media
+
+go 1.27.4
+
+require (
+	cloud.google.com/go/firestore v1.29.2
+	firebase.google.com/go/v4 v4.23.0
+	github.com/gofiber/fiber/v2 v2.52.16
+	golang.org/x/crypto v0.59.0
+	google.golang.org/api v0.317.0
+	google.golang.org/grpc v1.85.0 // direct
+)
+
+require (
+	cel.dev/expr v0.26.0 // indirect
+	cloud.google.com/go v0.123.0 // indirect
+	cloud.google.com/go/auth v0.24.3 // indirect
+	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
+	cloud.google.com/go/compute/metadata v0.10.0 // indirect
+	cloud.google.com/go/iam v1.15.1 // indirect
+	cloud.google.com/go/longrunning v1.5.0 // indirect
+	cloud.google.com/go/monitoring v1.32.1 // indirect
+	cloud.google.com/go/storage v1.70.0 // indirect
+	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.62.0 // indirect
+	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.62.0 // indirect
+	github.com/MicahParks/keyfunc v1.9.0 // indirect
+	github.com/andybalholm/brotli v1.1.0 // indirect
+	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 // indirect
+	github.com/envoyproxy/go-control-plane/envoy v1.40.0 // indirect
+	github.com/envoyproxy/protoc-gen-validate v1.3.3 // indirect
+	github.com/felixge/httpsnoop v1.1.0 // indirect
+	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
+	github.com/go-logr/logr v1.4.4 // indirect
+	github.com/go-logr/stdr v1.2.2 // indirect
+	github.com/golang-jwt/jwt/v4 v4.5.2 // indirect
+	github.com/golang/protobuf v1.5.4 // indirect
+	github.com/google/s2a-go v0.1.11 // indirect
+	github.com/google/uuid v1.6.0 // indirect
+	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
+	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
+	github.com/klauspost/compress v1.17.9 // indirect
+	github.com/mattn/go-colorable v0.1.13 // indirect
+	github.com/mattn/go-isatty v0.0.20 // indirect
+	github.com/mattn/go-runewidth v0.0.16 // indirect
+	github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c // indirect
+	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
+	github.com/rivo/uniseg v0.2.0 // indirect
+	github.com/spiffe/go-spiffe/v2 v2.9.0 // indirect
+	github.com/tinylib/msgp v1.2.5 // indirect
+	github.com/valyala/bytebufferpool v1.0.0 // indirect
+	github.com/valyala/fasthttp v1.51.0 // indirect
+	github.com/valyala/tcplisten v1.0.0 // indirect
+	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+	go.opentelemetry.io/contrib/detectors/gcp v1.47.0 // indirect
+	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
+	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
+	go.opentelemetry.io/otel v1.47.0 // indirect
+	go.opentelemetry.io/otel/log v1.47.0 // indirect
+	go.opentelemetry.io/otel/metric v1.47.0 // indirect
+	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
+	go.opentelemetry.io/otel/sdk/metric v1.47.0 // indirect
+	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/time v0.16.0 // indirect
+	google.golang.org/appengine/v2 v2.0.6 // indirect
+	google.golang.org/genproto v0.0.0-20261110000943-09e21b237f2c // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f // indirect
+	google.golang.org/protobuf v1.36.12 // indirect
+)
+
+
+================================================================================
+FILE: backend-mitra-media/go.sum
+================================================================================
+cel.dev/expr v0.26.0 h1:oLXvOF0jiYA5A/tmzU91pLEWZkKynhLJlC9Gw7PrKvs=
+cel.dev/expr v0.26.0/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
+cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
+cloud.google.com/go v0.123.0/go.mod h1:xBoMV08QcqUGuPW65Qfm1o9Y4zKZBpGS+7bImXLTAZU=
+cloud.google.com/go/auth v0.24.3 h1:oVmRvR/pGSCNXjviwXCisJjRSEdQ0BlcOpW0uhuHLm8=
+cloud.google.com/go/auth v0.24.3/go.mod h1:p4UXqfSXnMVUDutk9xePzI8lj8yyoJ3BLsKWv0NSvQk=
+cloud.google.com/go/auth/oauth2adapt v0.3.1 h1:BKLDdbWS7pafd820dsyFDF6fPEzIGqr7ny6hbTzCCgE=
+cloud.google.com/go/auth/oauth2adapt v0.3.1/go.mod h1:B1nM4FJDxoDqAt3PXFG4IflUoQ5kvWAOOM3R+5wAszg=
+cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
+cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
+cloud.google.com/go/firestore v1.29.2 h1:sZ837QNitckne/qSWymsrO75kgtbbR2lcMINLv8nZgs=
+cloud.google.com/go/firestore v1.29.2/go.mod h1:yV4tCwON9BOoG0Mcp8k+N2wgIQQkbdvG7kd5qvggfY0=
+cloud.google.com/go/iam v1.15.1 h1:i6EXLKyIi0Sh72p+5+Fz0PfnzB63bkneVpaBCGrjlWs=
+cloud.google.com/go/iam v1.15.1/go.mod h1:nDJ/rfCzLKyBUY1AeiSQwOAJg/AN7zZ2QmNzRTcK2jM=
+cloud.google.com/go/logging v1.21.1 h1:fvlcl/l7d4b0f3T5Y7u37GeDEPeDEKXN/y/Xs+KluUE=
+cloud.google.com/go/logging v1.21.1/go.mod h1:SntfPM/4mHzQEd/LiOO9/IUclKaucFHLemeLBk/mcsA=
+cloud.google.com/go/longrunning v1.5.0 h1:aGonu6LHQl38DyozLs2jxGieI4Ixk+7GTnmHVcHt8zA=
+cloud.google.com/go/longrunning v1.5.0/go.mod h1:vjM1U85ZQuTv8lJoUBSA44HLWvM6BBFeaSJYGFF1Q00=
+cloud.google.com/go/monitoring v1.32.1 h1:DzNqsbCCyMJ+Oq+McBHaR5qqqxCvdNCIgfJug/YM0Ys=
+cloud.google.com/go/monitoring v1.32.1/go.mod h1:JkJhVXtTcGh6KQuvProJ9olvu2p37Ay29CinCDFKHHg=
+cloud.google.com/go/storage v1.70.0 h1:LQNHn0rRF94jVFfF3e416IzdQqIufa5GfF6HilQxb80=
+cloud.google.com/go/storage v1.70.0/go.mod h1:W84cNa070TZIegvTW67CBY+f5rxux8EJMb7YyiHdrls=
+cloud.google.com/go/trace v1.16.0 h1:GmQovzFc5F0CNfl0VLgL64aoTtu7xsM0YajW2GlG9+E=
+cloud.google.com/go/trace v1.16.0/go.mod h1:r+bdAn16dKLSV1G2D5v3e58IlQlizfxWrUfjx7kM7X0=
+firebase.google.com/go/v4 v4.23.0 h1:mNetoxTnPKBlRiapJhKRnikqlI1VllKDltDytf92ogA=
+firebase.google.com/go/v4 v4.23.0/go.mod h1:5dH5Zcm6ua4tm2GRd7tprKlqkEGqUom+YJncUOqBrTI=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.62.0 h1:5y2LR2pripbccOte6BpZ+guv5O5W0OQIfKvUYZrGaAQ=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.62.0/go.mod h1:b3f7EifFRqkVt142USoGIP62uUeZm7ALCPrs1ZjWXYo=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0.62.0 h1:tRsXhJnn0w0TNwJpVrB94wsrimzjWKFzdQlUhRdNUzc=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0.62.0/go.mod h1:ifhe5teRNcbxg9p353DhOkOgczzL/IBLYFqT1cm1zpM=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.62.0 h1:aPMa5qZU9dp4fU34o+jQgVIPFIOi20oxYg8TLigmZLg=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.62.0/go.mod h1:sg6Wqbl0BKKZ5zKnQj2q0qic/3ziF894SCx1LpbX37Y=
+github.com/MicahParks/keyfunc v1.9.0 h1:lhKd5xrFHLNOWrDc4Tyb/Q1AJ4LCzQ48GVJyVIID3+o=
+github.com/MicahParks/keyfunc v1.9.0/go.mod h1:IdnCilugA0O/99dW+/MkvlyrsX8+L8+x95xuVNtM5jw=
+github.com/andybalholm/brotli v1.1.0 h1:eLKJA0d02Lf0mVpIDgYnqXcUn0GqVmEFny3VuID1U3M=
+github.com/andybalholm/brotli v1.1.0/go.mod h1:sms7XGricyQI9K10gOSf56VKKWS4oLer58Q+mhRPtnY=
+github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 h1:aBangftG7EVZoUb69Os8IaYg++6uMOdKK83QtkkvJik=
+github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2/go.mod h1:qwXFYgsP6T7XnJtbKlf1HP8AjxZZyzxMmc+Lq5GjlU4=
+github.com/envoyproxy/go-control-plane v0.14.0 h1:hbG2kr4RuFj222B6+7T83thSPqLjwBIfQawTkC++2HA=
+github.com/envoyproxy/go-control-plane v0.14.0/go.mod h1:NcS5X47pLl/hfqxU70yPwL9ZMkUlwlKxtAohpi2wBEU=
+github.com/envoyproxy/go-control-plane/envoy v1.40.0 h1:G4dcl8KE/HVPnZ25BBdvGZWi8JjyeBfQSvm95U5P1Qc=
+github.com/envoyproxy/go-control-plane/envoy v1.40.0/go.mod h1:UZVGjwWu2QV8PkGSlXmqWiSgqCGZe16TgIu4jDl3T5w=
+github.com/envoyproxy/go-control-plane/ratelimit v0.1.0 h1:/G9QYbddjL25KvtKTv3an9lx6VBE2cnb8wp1vEGNYGI=
+github.com/envoyproxy/go-control-plane/ratelimit v0.1.0/go.mod h1:Wk+tMFAFbCXaJPzVVHnPgRKdUdwW/KdbRt94AzgRee4=
+github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
+github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
+github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
+github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
+github.com/go-jose/go-jose/v4 v4.1.9 h1:pKfeQkig1NmgK4hJrZYXLEYURXfoJB61Larw0uIW4gY=
+github.com/go-jose/go-jose/v4 v4.1.9/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
+github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
+github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
+github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
+github.com/gofiber/fiber/v2 v2.52.16 h1:lBemN7sjeTPwEdK/9AIAQ3YpYpzEZefiWI/vQT/6dFU=
+github.com/gofiber/fiber/v2 v2.52.16/go.mod h1:dFf1PKExrrSfg/hvoP2yXL35W3bGlzZf71KX+IYzkpg=
+github.com/golang-jwt/jwt/v4 v4.4.2/go.mod h1:m21LjoU+eqJr34lmDMbreY2eSTRJ1cv77w39/MY0Ch0=
+github.com/golang-jwt/jwt/v4 v4.5.2 h1:YtQM7lnr8iZ+j5q71MGKkNw9Mn7AjHM68uc9g5fXeUI=
+github.com/golang-jwt/jwt/v4 v4.5.2/go.mod h1:m21LjoU+eqJr34lmDMbreY2eSTRJ1cv77w39/MY0Ch0=
+github.com/golang/protobuf v1.5.0/go.mod h1:FsONVRAS9T7sI+LIUmWTfcYkHO4aIWwzhcaSAoJOfIk=
+github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
+github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
+github.com/google/go-cmp v0.5.5/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
+github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
+github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
+github.com/google/martian/v3 v3.3.3 h1:DIhPTQrbPkgs2yJYdXU/eNACCG5DVQjySNRNlflZ9Fc=
+github.com/google/martian/v3 v3.3.3/go.mod h1:iEPrYcgCF7jA9OtScMFQyAlZZ4YXTKEtJ1E6RWzmBA0=
+github.com/google/s2a-go v0.1.11 h1:7v1V1TraNGP63WptsAkNqr2w8jgm4vM6A6qx6Lsw9iM=
+github.com/google/s2a-go v0.1.11/go.mod h1:pz4tyvwXvJLLbyrkh6FW1eS2zPUXMaTmyNhYtyP2tNw=
+github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/googleapis/enterprise-certificate-proxy v0.3.25 h1:n/6K8rCcoQQjGZ+o5irYrdwAFZIclQMXq0yeJyK2FaI=
+github.com/googleapis/enterprise-certificate-proxy v0.3.25/go.mod h1:hEjCmnoakQzv5ImLUp6alkY7XgLlNoAxwTXmhHHNIsI=
+github.com/googleapis/gax-go/v2 v2.27.0 h1:qe2iQOUzxb3fd6x6ewpIEixPQhJ+0Ihc/RRZhKA/2g0=
+github.com/googleapis/gax-go/v2 v2.27.0/go.mod h1:RofiqDw3ehcG4L0H1zO3D2Itpwd3/uS/7wdmbNDF1DE=
+github.com/klauspost/compress v1.17.9 h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=
+github.com/klauspost/compress v1.17.9/go.mod h1:Di0epgTjJY877eYKx5yC51cX2A2Vl2ibi7bDH9ttBbw=
+github.com/mattn/go-colorable v0.1.13 h1:fFA4WZxdEF4tXPZVKMLwD8oUnCTTo08duU7wxecdEvA=
+github.com/mattn/go-colorable v0.1.13/go.mod h1:7S9/ev0klgBDR4GtXTXX8a3vIGJpMovkB8vQcUbaXHg=
+github.com/mattn/go-isatty v0.0.16/go.mod h1:kYGgaQfpe5nmfYZH+SKPsOc2e4SrIfOl2e/yFXSvRLM=
+github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
+github.com/mattn/go-runewidth v0.0.16 h1:E5ScNMtiwvlvB5paMFdw9p4kSQzbXFikJ5SQO6TULQc=
+github.com/mattn/go-runewidth v0.0.16/go.mod h1:Jdepj2loyihRzMpdS35Xk/zdY8IAYHsh153qUoGf23w=
+github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c h1:dAMKvw0MlJT1GshSTtih8C2gDs04w8dReiOGXrGLNoY=
+github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c/go.mod h1:RqIHx9QI14HlwKwm98g9Re5prTQ6LdeRQn+gXJFxsJM=
+github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 h1:GFCKgmp0tecUJ0sJuv4pzYCqS9+RGSn52M3FUwPs+uo=
+github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10/go.mod h1:t/avpk3KcrXxUnYOhZhMXJlSEyie6gQbtLq5NM3loB8=
+github.com/rivo/uniseg v0.2.0 h1:S1pD9weZBuJdFmowNwbpi7BJ8TNftyUImj/0WQi72jY=
+github.com/rivo/uniseg v0.2.0/go.mod h1:J6wj4VEh+S6ZtnVlnTBMWIodfgj8LQOQFoIToxlJtxc=
+github.com/spiffe/go-spiffe/v2 v2.9.0 h1:g5qTg3qIP1HXV+GzuyEfSJFVxUCpEP5Ui1OINVJHPB4=
+github.com/spiffe/go-spiffe/v2 v2.9.0/go.mod h1:w2CLWKLMTX/PPYUEUPv3ltH0RXsw5S8suwNF46w9/Aw=
+github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
+github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+github.com/tinylib/msgp v1.2.5 h1:WeQg1whrXRFiZusidTQqzETkRpGjFjcIhW6uqWH09po=
+github.com/tinylib/msgp v1.2.5/go.mod h1:ykjzy2wzgrlvpDCRc4LA8UXy6D8bzMSuAF3WD57Gok0=
+github.com/valyala/bytebufferpool v1.0.0 h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
+github.com/valyala/bytebufferpool v1.0.0/go.mod h1:6bBcMArwyJ5K/AmCkWv1jt77kVWyCJ6HpOuEn7z0Csc=
+github.com/valyala/fasthttp v1.51.0 h1:8b30A5JlZ6C7AS81RsWjYMQmrZG6feChmgAolCl1SqA=
+github.com/valyala/fasthttp v1.51.0/go.mod h1:oI2XroL+lI7vdXyYoQk03bXBThfFl2cVdIA3Xl7cH8g=
+github.com/valyala/tcplisten v1.0.0 h1:rBHj/Xf+E1tRGZyWIWwJDiRY0zc1Js+CV5DqwacVSA8=
+github.com/valyala/tcplisten v1.0.0/go.mod h1:T0xQ8SeCZGxckz9qRXTfG43PvQ/mcWh7FwZEA7Ioqkc=
+github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
+go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
+go.opentelemetry.io/contrib/detectors/gcp v1.47.0 h1:Ct6+aaiSO6Nk5SOb6PYcR7iWp+83YF/pL1OJcGqOmbg=
+go.opentelemetry.io/contrib/detectors/gcp v1.47.0/go.mod h1:3N259ss0b1AVOs+fYw7lOO0mcUwNqSIpQ+Zitpuqx00=
+go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 h1:Tq+E65HaNbZTeqcLw6QUhsV+/EIWdkfUH2CQzcrlE5M=
+go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0/go.mod h1:A+EVhDakAj1waJBPhmTszZaSr08ww8MRRKy1nB1rqck=
+go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 h1:LxwW/9ctSCv+QkE/cLR7M91ZIkXNMqJtEMi1vCw9U8s=
+go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0/go.mod h1:tOsftB4SslBwwErVEPaenU2RpThXWPIU8DoJHEC4dyw=
+go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
+go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
+go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.45.0 h1:dm9iyzn6tioYZtwqaiBSU0TSI8Yu/8dTIbfG0+B49DY=
+go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.45.0/go.mod h1:xAvxYjYK28qvt+yu4BYZ/zMmAjwMXINXD6JiMyeB8iI=
+go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
+go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
+go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
+go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
+go.opentelemetry.io/otel/metric/x v0.69.0 h1:DjRLr15H83v+hCW7JA9NoJvOkYTtmq5YoDRbe9deYpM=
+go.opentelemetry.io/otel/metric/x v0.69.0/go.mod h1:uVvsMPMFFyj/HUQfrUnH3JjnOQ1dwFDorgFLRBasM0k=
+go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
+go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
+go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
+go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
+go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
+go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
+go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
+golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
+golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
+golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+golang.org/x/sys v0.0.0-20201119102817-f84b799fce68/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+golang.org/x/sys v0.0.0-20210615035016-665e8c7367d1/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+golang.org/x/sys v0.0.0-20220520151302-bc2c85ada10a/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+golang.org/x/sys v0.0.0-20220722155257-8c9f86f7a55f/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+golang.org/x/sys v0.0.0-20220811171246-fbc7d0a398ab/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
+golang.org/x/text v0.3.8/go.mod h1:E6s5w1FMmriuDzIBO73fBruAKo1PCIq6d2Q6DHfQ8WQ=
+golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
+golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
+golang.org/x/tools v0.0.0-20191119224855-298f0cb1881e/go.mod h1:b+2E5dAYhXwXZwtnZ6UAqBI28+e2cm9otk0dWdXHAEo=
+golang.org/x/tools v0.1.12/go.mod h1:hNGJHUnrk76NpqgfD5Aqm5Crs+Hm0VOH/i9J2+nxYbc=
+golang.org/x/xerrors v0.0.0-20190717185122-a985d3407aa7/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
+google.golang.org/api v0.317.0 h1:FAf4nkScNr1Zz2ng17GJFT5Cv+eJCy03T2xGcn0PJ4g=
+google.golang.org/api v0.317.0/go.mod h1:4uj+S38vspRU3wb5PSAGB/syOzQVKJ6LNMmuvlr6NII=
+google.golang.org/appengine/v2 v2.0.6 h1:LvPZLGuchSBslPBp+LAhihBeGSiRh1myRoYK4NtuBIw=
+google.golang.org/appengine/v2 v2.0.6/go.mod h1:WoEXGoXNfa0mLvaH5sV3ZSGXwVmy8yf7Z1JKf3J3wLI=
+google.golang.org/genproto v0.0.0-20261110000943-09e21b237f2c h1:4nfdocNgwiZ3kcGvgxucXk/gTqG6kCkbel7m0iP5oOc=
+google.golang.org/genproto v0.0.0-20261110000943-09e21b237f2c/go.mod h1:8uJkuAUFkZ0SrS8jn4wEa0mj+e9ghn2dylqpGHbOt9A=
+google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c h1:ofk4SEqvpf6M5VWh88xRp42IYgdVOh7gffebnDj3OqU=
+google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c/go.mod h1:OzYcNQzaMRKcOFRMtyLzG/cfW1SmS2eh+7UmOLLFblk=
+google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f h1:aDW6Vb2T1K0xbAgW+ED8iz39WlgjjX/OKiNh6tXv/+g=
+google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+google.golang.org/protobuf v1.26.0-rc.1/go.mod h1:jlhhOSvTdKEhbULTjvd4ARK9grFBp09yW+WbY/TyQbw=
+google.golang.org/protobuf v1.30.0/go.mod h1:HV8QOd/L58Z+nl8r43ehVNZIU/HEI6OcFqwMG9pJV4I=
+google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+google.golang.org/protobuf v1.36.12/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
+
+
+================================================================================
+FILE: backend-mitra-media/main.go
+================================================================================
+package main
+
+import (
+	"context"
+	"crypto/subtle"
+	"encoding/json"
+	"log"
+	"net/http"
+	"net/url"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/cors"
+	"github.com/gofiber/fiber/v2/middleware/limiter"
+	"github.com/gofiber/fiber/v2/middleware/logger"
+
+	"backend-mitra-media/config"
+	"backend-mitra-media/handlers"
+	"backend-mitra-media/services"
+)
+
+// authMiddleware memvalidasi Bearer Token (utama) atau X-API-Key (kompatibilitas mundur)
+func authMiddleware(authService *services.AuthService, fallbackAPIKey string) fiber.Handler {
+	return func(c *fiber.Ctx) error {
+		authHeader := strings.TrimSpace(c.Get("Authorization"))
+		if strings.HasPrefix(strings.ToLower(authHeader), "bearer ") {
+			token := strings.TrimSpace(authHeader[7:])
+			claims, err := authService.VerifyToken(token)
+			if err != nil {
+				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+					"success": false,
+					"error":   "Unauthorized: " + err.Error(),
+				})
+			}
+
+			checkCtx, cancel := context.WithTimeout(c.UserContext(), 5*time.Second)
+			user, userErr := authService.GetUserByID(checkCtx, claims.UserID)
+			cancel()
+			if userErr != nil || !user.IsActive {
+				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+					"success": false,
+					"error":   "Unauthorized: Akun tidak aktif atau telah dihapus",
+				})
+			}
+
+			c.Locals("userClaims", claims)
+			c.Locals("userRole", string(claims.Role))
+			c.Locals("actorName", claims.FullName)
+			c.Locals("actorUsername", claims.Username)
+			return c.Next()
+		}
+
+		apiKey := c.Get("X-API-Key")
+		if apiKey != "" && subtle.ConstantTimeCompare([]byte(apiKey), []byte(fallbackAPIKey)) == 1 {
+			c.Locals("userRole", "legacy_admin")
+			c.Locals("actorName", "System API Key")
+			c.Locals("actorUsername", "api_key")
+			return c.Next()
+		}
+
+		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+			"success": false,
+			"error":   "Unauthorized: Bearer token atau API key tidak valid",
+		})
+	}
+}
+
+// requireRoles membatasi akses endpoint hanya untuk peran yang diizinkan
+func requireRoles(allowedRoles ...string) fiber.Handler {
+	return func(c *fiber.Ctx) error {
+		role, _ := c.Locals("userRole").(string)
+		if role == "legacy_admin" {
+			return c.Next()
+		}
+		for _, allowed := range allowedRoles {
+			if role == allowed {
+				return c.Next()
+			}
+		}
+		return c.Status(fiber.StatusForbidden).JSON(fiber.Map{
+			"success": false,
+			"error":   "Forbidden: Peran Anda tidak memiliki hak akses untuk tindakan ini",
+		})
+	}
+}
+
+// normalizeOrigins memastikan daftar origin dipisah koma tanpa spasi berlebih
+func normalizeOrigins(raw string) string {
+	parts := strings.Split(raw, ",")
+	cleaned := make([]string, 0, len(parts))
+	for _, p := range parts {
+		trimmed := strings.TrimRight(strings.TrimSpace(p), "/")
+		if trimmed != "" {
+			cleaned = append(cleaned, trimmed)
+		}
+	}
+	return strings.Join(cleaned, ",")
+}
+
+func isOriginAllowed(origin string, allowedList []string) bool {
+	if origin == "" {
+		return false
+	}
+	for _, allowed := range allowedList {
+		if origin == allowed {
+			return true
+		}
+	}
+	parsed, err := url.Parse(origin)
+	if err != nil || parsed.Scheme != "https" || parsed.Host == "" || parsed.Path != "" || parsed.RawQuery != "" {
+		return false
+	}
+	host := strings.ToLower(parsed.Hostname())
+	if strings.HasSuffix(host, ".trycloudflare.com") {
+		subdomain := strings.TrimSuffix(host, ".trycloudflare.com")
+		if subdomain != "" && !strings.Contains(subdomain, ".") {
+			return true
+		}
+	}
+	if strings.HasSuffix(host, ".pages.dev") {
+		subdomain := strings.TrimSuffix(host, ".pages.dev")
+		if subdomain != "" && !strings.HasPrefix(subdomain, ".") && !strings.HasSuffix(subdomain, ".") {
+			return true
+		}
+	}
+	return false
+}
+
+// turnstileMiddleware memvalidasi token Cloudflare Turnstile dari header X-Turnstile-Token, body JSON (POST), atau query param (GET)
+func turnstileMiddleware(secretKey string) fiber.Handler {
+	httpClient := &http.Client{Timeout: 8 * time.Second}
+
+	return func(c *fiber.Ctx) error {
+		token := strings.TrimSpace(c.Get("X-Turnstile-Token"))
+
+		if token == "" && c.Method() == fiber.MethodPost {
+			var bodyMap map[string]interface{}
+			if err := json.Unmarshal(c.Body(), &bodyMap); err == nil {
+				if rawVal, ok := bodyMap["cf-turnstile-response"].(string); ok && strings.TrimSpace(rawVal) != "" {
+					token = strings.TrimSpace(rawVal)
+				} else if rawVal, ok := bodyMap["turnstileToken"].(string); ok && strings.TrimSpace(rawVal) != "" {
+					token = strings.TrimSpace(rawVal)
+				}
+			}
+		}
+
+		if token == "" && c.Method() == fiber.MethodGet {
+			if q := strings.TrimSpace(c.Query("turnstileToken")); q != "" {
+				token = q
+			} else if q := strings.TrimSpace(c.Query("cf-turnstile-response")); q != "" {
+				token = q
+			}
+		}
+
+		if token == "" {
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"status":  "error",
+				"success": false,
+				"message": "Verifikasi keamanan CAPTCHA wajib diselesaikan.",
+				"error":   "Verifikasi keamanan CAPTCHA wajib diselesaikan.",
+			})
+		}
+
+		formValues := url.Values{}
+		formValues.Set("secret", secretKey)
+		formValues.Set("response", token)
+		if clientIP := strings.TrimSpace(c.IP()); clientIP != "" {
+			formValues.Set("remoteip", clientIP)
+		}
+
+		req, err := http.NewRequestWithContext(
+			c.UserContext(),
+			http.MethodPost,
+			"https://challenges.cloudflare.com/turnstile/v0/siteverify",
+			strings.NewReader(formValues.Encode()),
+		)
+		if err != nil {
+			log.Printf("[ERROR] Gagal membuat request Turnstile: %v", err)
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+				"status":  "error",
+				"success": false,
+				"message": "Gagal memproses verifikasi keamanan server.",
+				"error":   "Gagal memproses verifikasi keamanan server.",
+			})
+		}
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+		resp, err := httpClient.Do(req)
+		if err != nil {
+			log.Printf("[ERROR] Gagal menghubungi server Cloudflare Turnstile: %v", err)
+			return c.Status(fiber.StatusBadGateway).JSON(fiber.Map{
+				"status":  "error",
+				"success": false,
+				"message": "Layanan verifikasi keamanan sedang tidak terjangkau. Silakan coba lagi.",
+				"error":   "Layanan verifikasi keamanan sedang tidak terjangkau.",
+			})
+		}
+		defer resp.Body.Close()
+
+		var verifyResult struct {
+			Success    bool     `json:"success"`
+			ErrorCodes []string `json:"error-codes"`
+		}
+		if err := json.NewDecoder(resp.Body).Decode(&verifyResult); err != nil {
+			log.Printf("[ERROR] Gagal membaca respons Cloudflare Turnstile: %v", err)
+			return c.Status(fiber.StatusBadGateway).JSON(fiber.Map{
+				"status":  "error",
+				"success": false,
+				"message": "Respons verifikasi keamanan tidak valid.",
+				"error":   "Respons verifikasi keamanan tidak valid.",
+			})
+		}
+
+		if !verifyResult.Success {
+			log.Printf("[WARNING] Verifikasi Turnstile ditolak (IP: %s, Codes: %v)", c.IP(), verifyResult.ErrorCodes)
+			return c.Status(fiber.StatusForbidden).JSON(fiber.Map{
+				"status":  "error",
+				"success": false,
+				"message": "Verifikasi keamanan CAPTCHA tidak valid atau sudah kedaluwarsa. Silakan centang ulang.",
+				"error":   "Verifikasi keamanan CAPTCHA tidak valid atau sudah kedaluwarsa.",
+			})
+		}
+
+		return c.Next()
+	}
+}
+
+func main() {
+	log.Println("[*] Menghubungkan ke Firebase...")
+	config.InitFirebase()
+	defer config.FirestoreClient.Close()
+	log.Println("[OK] Firebase Firestore berhasil terhubung!")
+
+	app := fiber.New(fiber.Config{
+		AppName:     "PT Mitra Media Data API",
+		ProxyHeader: fiber.HeaderXForwardedFor,
+		BodyLimit:   8 * 1024 * 1024, // 8 MB untuk mengakomodasi upload poster maksimal 5 MB + metadata
+	})
+
+	app.Use(logger.New())
+
+	// 1. Konfigurasi CORS (Whitelist domain & subdomain Cloudflare Tunnel / Pages)
+	allowedOriginsRaw := os.Getenv("ALLOWED_ORIGINS")
+	if allowedOriginsRaw == "" {
+		allowedOriginsRaw = "http://localhost:8080,http://localhost:3000,http://localhost:5173"
+	}
+	allowedOriginsList := strings.Split(normalizeOrigins(allowedOriginsRaw), ",")
+
+	app.Use(cors.New(cors.Config{
+		AllowOriginsFunc: func(origin string) bool {
+			return isOriginAllowed(origin, allowedOriginsList)
+		},
+		AllowHeaders:     "Origin, Content-Type, Accept, Authorization, X-API-Key, X-Turnstile-Token",
+		AllowMethods:     "GET, POST, PUT, DELETE, OPTIONS",
+		AllowCredentials: false,
+	}))
+
+	// 2. Security headers dasar
+	app.Use(func(c *fiber.Ctx) error {
+		c.Set("X-Content-Type-Options", "nosniff")
+		c.Set("X-Frame-Options", "DENY")
+		c.Set("X-XSS-Protection", "1; mode=block")
+		c.Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		c.Set("Permissions-Policy", "geolocation=(self), camera=(), microphone=()")
+		return c.Next()
+	})
+
+	// 3. Rate limiter global per IP klien
+	app.Use(limiter.New(limiter.Config{
+		Max:        100,
+		Expiration: 1 * time.Minute,
+		KeyGenerator: func(c *fiber.Ctx) string {
+			return c.IP()
+		},
+	}))
+
+	// 4. Inisialisasi service & handler
+	authService := services.NewAuthService()
+	seedCtx, seedCancel := context.WithTimeout(context.Background(), 15*time.Second)
+	if err := authService.SeedDefaultUsers(seedCtx); err != nil {
+		log.Printf("[WARNING] Gagal seeding akun default: %v", err)
+	}
+	seedCancel()
+
+	authHandler := handlers.NewAuthHandler(authService)
+	packageHandler := handlers.NewPackageHandler()
+	customerHandler := handlers.NewCustomerHandler()
+	uploadHandler := handlers.NewUploadHandler()
+	posterHandler := handlers.NewPosterHandler()
+
+	// 5. Setup Autentikasi Multi-Peran & Fallback API Key
+	adminAPIKey := strings.TrimSpace(os.Getenv("ADMIN_API_KEY"))
+	if adminAPIKey == "" {
+		if os.Getenv("RENDER") != "" {
+			log.Fatal("[FATAL] ADMIN_API_KEY wajib diatur di environment Render!")
+		}
+		log.Println("[WARNING] ADMIN_API_KEY kosong, menggunakan kunci lokal development.")
+		adminAPIKey = "dev-local-only-key-32chars!"
+	}
+
+	turnstileSecretKey := strings.TrimSpace(os.Getenv("TURNSTILE_SECRET_KEY"))
+	if turnstileSecretKey == "" {
+		if os.Getenv("RENDER") != "" {
+			log.Fatal("[FATAL] TURNSTILE_SECRET_KEY wajib diatur di environment Render!")
+		}
+		log.Println("[WARNING] TURNSTILE_SECRET_KEY kosong, menggunakan dummy secret key Cloudflare untuk development lokal.")
+		turnstileSecretKey = ""
+	}
+
+	authenticated := authMiddleware(authService, adminAPIKey)
+	verifyTurnstile := turnstileMiddleware(turnstileSecretKey)
+	onlyAdmin := requireRoles("admin")
+	adminOrLeader := requireRoles("admin", "leader")
+	techOrSupervisor := requireRoles("technician", "leader", "admin")
+
+	// Rate limiter khusus endpoint publik & login
+	loginLimiter := limiter.New(limiter.Config{
+		Max:        10,
+		Expiration: 5 * time.Minute,
+		KeyGenerator: func(c *fiber.Ctx) string {
+			return "login:" + c.IP()
+		},
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				"success": false,
+				"error":   "Terlalu banyak percobaan login. Silakan coba lagi dalam 5 menit.",
+			})
+		},
+	})
+
+	registerLimiter := limiter.New(limiter.Config{
+		Max:        5,
+		Expiration: 10 * time.Minute,
+		KeyGenerator: func(c *fiber.Ctx) string {
+			return "reg:" + c.IP()
+		},
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				"status":  "error",
+				"message": "Terlalu banyak percobaan pendaftaran. Silakan coba lagi beberapa menit lagi.",
+			})
+		},
+	})
+
+	statusLimiter := limiter.New(limiter.Config{
+		Max:        20,
+		Expiration: 1 * time.Minute,
+		KeyGenerator: func(c *fiber.Ctx) string {
+			return "status:" + c.IP()
+		},
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				"status":  "error",
+				"message": "Terlalu banyak permintaan cek status. Tunggu sebentar lalu coba lagi.",
+			})
+		},
+	})
+
+	// Health check
+	app.Get("/health", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{
+			"status":  "OK",
+			"message": "API is running!",
+		})
+	})
+
+	// Public routes
+	app.Get("/api/packages", packageHandler.GetActivePackages)
+	app.Post("/api/customers/register", registerLimiter, verifyTurnstile, customerHandler.RegisterFromWebForm)
+	app.Get("/api/customers/register", customerHandler.RegisterInfo)
+	app.Get("/api/customers/status/:code", statusLimiter, verifyTurnstile, customerHandler.GetStatusByCode)
+	app.Get("/api/customers/status-by-phone/:phone", statusLimiter, verifyTurnstile, customerHandler.GetStatusByPhone)
+
+	// Auth routes
+	app.Post("/api/auth/login", loginLimiter, authHandler.Login)
+	app.Post("/api/auth/register", registerLimiter, authHandler.Register)
+	app.Get("/api/auth/me", authenticated, authHandler.Me)
+	app.Post("/api/auth/logout", authenticated, authHandler.Logout)
+	app.Put("/api/auth/change-password", authenticated, authHandler.ChangePassword)
+
+	// User management routes (Khusus Admin)
+	// User management routes (Baca: Admin & Leader | Tulis/Hapus: Khusus Admin)
+	app.Get("/api/admin/users", authenticated, adminOrLeader, authHandler.GetAllUsers)
+	app.Post("/api/admin/users", authenticated, onlyAdmin, authHandler.CreateUser)
+	app.Put("/api/admin/users/:id", authenticated, onlyAdmin, authHandler.UpdateUser)
+	app.Delete("/api/admin/users/:id", authenticated, onlyAdmin, authHandler.DeleteUser)
+
+	// Package management routes (Baca: Admin & Leader | Tulis/Hapus: Khusus Admin)
+	app.Get("/api/admin/packages", authenticated, adminOrLeader, packageHandler.GetAllPackages)
+	app.Post("/api/admin/packages", authenticated, onlyAdmin, packageHandler.CreatePackage)
+	app.Put("/api/admin/packages/:id", authenticated, onlyAdmin, packageHandler.UpdatePackage)
+	app.Delete("/api/admin/packages/:id", authenticated, onlyAdmin, packageHandler.DeletePackage)
+
+	// Customer operational routes (Pemisahan izin Admin vs Leader)
+	app.Get("/api/admin/customers", authenticated, adminOrLeader, customerHandler.GetAllCustomers)
+	app.Get("/api/admin/customers/:id", authenticated, adminOrLeader, customerHandler.GetCustomerById)
+	app.Delete("/api/admin/customers/:id", authenticated, onlyAdmin, customerHandler.DeleteCustomer)
+	app.Put("/api/admin/customers/:id/verify-payment", authenticated, onlyAdmin, customerHandler.VerifyPayment)
+	app.Put("/api/admin/customers/:id/schedule", authenticated, adminOrLeader, customerHandler.ScheduleTechnician)
+	app.Put("/api/admin/customers/:id/approve", authenticated, adminOrLeader, customerHandler.ApproveReport)
+	app.Put("/api/admin/customers/:id/request-revision", authenticated, adminOrLeader, customerHandler.RequestRevision)
+
+	// Technician & Upload routes
+	app.Post("/api/uploads/installation-photo", authenticated, techOrSupervisor, uploadHandler.UploadInstallationPhoto)
+	app.Post("/api/uploads/poster", authenticated, onlyAdmin, uploadHandler.UploadPoster)
+	app.Get("/api/technician/jobs/:technician", authenticated, techOrSupervisor, customerHandler.GetJobsForTechnician)
+	app.Put("/api/technician/jobs/:id/start", authenticated, techOrSupervisor, customerHandler.StartInstallation)
+	app.Put("/api/technician/jobs/:id/submit-report", authenticated, techOrSupervisor, customerHandler.SubmitTechnicianReport)
+
+	// Poster / Brosur routes
+	app.Get("/api/poster", posterHandler.GetPublicPoster)                                // Publik (untuk website)
+	app.Get("/api/admin/poster", authenticated, onlyAdmin, posterHandler.GetAdminPoster) // Admin (Flutter)
+	app.Put("/api/admin/poster", authenticated, onlyAdmin, posterHandler.SavePoster)
+	app.Delete("/api/admin/poster", authenticated, onlyAdmin, posterHandler.DeletePoster)
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	log.Printf("[*] Server running on port %s", port)
+	log.Fatal(app.Listen(":" + port))
+}
+
+
+================================================================================
+FILE: backend-mitra-media/procfile
+================================================================================
+web: backend-mitra-media
+
+================================================================================
+FILE: backend-mitra-media/run-backend.sh
+================================================================================
+#!/bin/bash
+APP_NAME="myapi"
+APP_DIR="$HOME/go-work/src/myapi"
+LOG_FILE="$HOME/backend.log"
+PID_FILE="$HOME/backend.pid"
+
+cd $APP_DIR
+
+# Cek apakah sudah running
+if [ -f "$PID_FILE" ] && kill -0 $(cat "$PID_FILE") 2>/dev/null; then
+    echo "Backend sudah berjalan dengan PID $(cat $PID_FILE)"
+    exit 0
+fi
+
+# Jalankan di background
+nohup ./$APP_NAME > $LOG_FILE 2>&1 &
+echo $! > $PID_FILE
+echo "Backend berjalan dengan PID $!"
+
+
+================================================================================
+FILE: backend-mitra-media/config/firebase.go
+================================================================================
+package config
+
+import (
+	"context"
+	"log"
+	"os"
+	"strings"
+
+	"cloud.google.com/go/firestore"
+	firebase "firebase.google.com/go/v4"
+	"google.golang.org/api/option"
+)
+
+var FirestoreClient *firestore.Client
+var FirebaseApp *firebase.App
+
+func InitFirebase() {
+	ctx := context.Background()
+
+	// Path ke service account key
+	var opt option.ClientOption
+
+	if credJSON := os.Getenv("FIREBASE_CREDENTIALS_JSON"); credJSON != "" {
+		opt = option.WithCredentialsJSON([]byte(credJSON))
+	} else {
+		serviceAccountPath := "./serviceAccountKey.json"
+		if _, err := os.Stat(serviceAccountPath); os.IsNotExist(err) {
+			log.Fatal("[ERROR] File serviceAccountKey.json tidak ditemukan dan FIREBASE_CREDENTIALS_JSON kosong!")
+		}
+		opt = option.WithCredentialsFile(serviceAccountPath)
+	}
+
+	projectID := strings.TrimSpace(os.Getenv("FIREBASE_PROJECT_ID"))
+	if projectID == "" {
+		projectID = "pendataan-pelanggan-65611"
+	}
+	config := &firebase.Config{
+		ProjectID: projectID,
+	}
+
+	app, err := firebase.NewApp(ctx, config, opt)
+	if err != nil {
+		log.Fatalf("[ERROR] Gagal initialize Firebase: %v", err)
+	}
+
+	FirebaseApp = app
+
+	// Initialize Firestore
+	client, err := app.Firestore(ctx)
+	if err != nil {
+		log.Fatalf("[ERROR] Gagal initialize Firestore: %v", err)
+	}
+
+	FirestoreClient = client
+	log.Println("[OK] Firebase Firestore berhasil terhubung!")
+}
+
+
+================================================================================
+FILE: backend-mitra-media/handlers/auth_handler.go
+================================================================================
+package handlers
+
+import (
+	"backend-mitra-media/models"
+	"backend-mitra-media/services"
+	"context"
+	"log"
+	"net/http"
+	"strings"
+	"time"
+
+	"github.com/gofiber/fiber/v2"
+)
+
+type AuthHandler struct {
+	authService *services.AuthService
+}
+
+func NewAuthHandler(authService *services.AuthService) *AuthHandler {
+	return &AuthHandler{
+		authService: authService,
+	}
+}
+
+func isValidRole(role models.UserRole) bool {
+	return role == models.RoleAdmin || role == models.RoleLeader || role == models.RoleTechnician
+}
+
+// POST /api/auth/login
+func (h *AuthHandler) Login(c *fiber.Ctx) error {
+	var req models.LoginRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format permintaan login tidak valid",
+		})
+	}
+
+	username := strings.TrimSpace(req.Username)
+	if username == "" {
+		username = strings.TrimSpace(req.UserID)
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	user, token, err := h.authService.Authenticate(ctx, username, req.Password)
+	if err != nil {
+		return c.Status(http.StatusUnauthorized).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"token":   token,
+		"user":    user,
+	})
+}
+
+// POST /api/auth/register - Endpoint publik untuk registrasi mandiri dari aplikasi Flutter
+func (h *AuthHandler) Register(c *fiber.Ctx) error {
+	var req models.RegisterRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format data registrasi tidak valid",
+		})
+	}
+
+	req.FullName = sanitizeText(req.FullName)
+	req.Username = sanitizeText(req.Username)
+	req.Email = sanitizeText(req.Email)
+	req.TechnicianTeam = sanitizeText(req.TechnicianTeam)
+
+	// Validasi nama lengkap
+	if len(req.FullName) < 3 || len(req.FullName) > 100 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Nama lengkap harus 3-100 karakter",
+		})
+	}
+
+	// Validasi username
+	if len(req.Username) < 3 || len(req.Username) > 40 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Username harus 3-40 karakter",
+		})
+	}
+
+	if strings.Contains(req.Username, " ") {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Username tidak boleh mengandung spasi",
+		})
+	}
+
+	// Validasi password
+	if len(req.Password) < 6 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Kata sandi minimal 6 karakter",
+		})
+	}
+
+	// Validasi role
+	if req.Role != "" && !isValidRole(req.Role) {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Peran tidak valid",
+		})
+	}
+
+	// Default role ke technician untuk self-registration
+	if req.Role == "" {
+		req.Role = models.RoleTechnician
+	}
+
+	// Jika role technician, wajib ada team
+	if req.Role == models.RoleTechnician && req.TechnicianTeam == "" {
+		// Auto assign ke Tim Alpha sebagai default jika teknisi tidak memilih
+		req.TechnicianTeam = "Tim Alpha (Budi & Doni)"
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	user, err := h.authService.CreateUser(ctx, models.CreateUserRequest{
+		Username:       req.Username,
+		Password:       req.Password,
+		FullName:       req.FullName,
+		Role:           req.Role,
+		TechnicianTeam: req.TechnicianTeam,
+		Email:          req.Email,
+		IsActive:       nil, // default aktif
+	})
+
+	if err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.Status(http.StatusCreated).JSON(fiber.Map{
+		"success": true,
+		"message": "Registrasi berhasil. Silakan login dengan akun baru Anda.",
+		"data": fiber.Map{
+			"username": user.Username,
+			"fullName": user.FullName,
+			"role":     user.Role,
+		},
+	})
+}
+
+// GET /api/auth/me
+func (h *AuthHandler) Me(c *fiber.Ctx) error {
+	claims, ok := c.Locals("userClaims").(*services.AuthClaims)
+	if !ok || claims == nil {
+		return c.JSON(fiber.Map{
+			"success": true,
+			"user": fiber.Map{
+				"username": c.Locals("actorUsername"),
+				"fullName": c.Locals("actorName"),
+				"role":     c.Locals("userRole"),
+			},
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	user, err := h.authService.GetUserByID(ctx, claims.UserID)
+	if err != nil {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"success": false,
+			"error":   "Profil pengguna tidak ditemukan",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"user":    user,
+	})
+}
+
+// POST /api/auth/logout
+func (h *AuthHandler) Logout(c *fiber.Ctx) error {
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Logout berhasil",
+	})
+}
+
+// PUT /api/auth/change-password
+func (h *AuthHandler) ChangePassword(c *fiber.Ctx) error {
+	claims, ok := c.Locals("userClaims").(*services.AuthClaims)
+	if !ok || claims == nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Ganti kata sandi hanya tersedia untuk sesi login pengguna",
+		})
+	}
+
+	var req models.ChangePasswordRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format data tidak valid",
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	if _, _, err := h.authService.Authenticate(ctx, claims.UserID, req.OldPassword); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Kata sandi lama tidak sesuai",
+		})
+	}
+
+	if err := h.authService.UpdateUser(ctx, claims.UserID, models.UpdateUserRequest{
+		Password: req.NewPassword,
+	}); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Kata sandi berhasil diperbarui",
+	})
+}
+
+// GET /api/admin/users
+func (h *AuthHandler) GetAllUsers(c *fiber.Ctx) error {
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	users, err := h.authService.GetAllUsers(ctx)
+	if err != nil {
+		log.Printf("[ERROR] GetAllUsers: %v", err)
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal mengambil daftar pengguna",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"data":    users,
+	})
+}
+
+// POST /api/admin/users
+func (h *AuthHandler) CreateUser(c *fiber.Ctx) error {
+	var req models.CreateUserRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format data tidak valid",
+		})
+	}
+
+	req.Username = sanitizeText(req.Username)
+	req.FullName = sanitizeText(req.FullName)
+	req.TechnicianTeam = sanitizeText(req.TechnicianTeam)
+
+	if req.FullName == "" || !isValidRole(req.Role) {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Nama lengkap dan peran (admin/leader/technician) wajib valid",
+		})
+	}
+
+	if req.Role == models.RoleTechnician && req.TechnicianTeam == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Tim teknisi wajib diisi untuk akun dengan peran technician",
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	user, err := h.authService.CreateUser(ctx, req)
+	if err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.Status(http.StatusCreated).JSON(fiber.Map{
+		"success": true,
+		"data":    user,
+		"message": "Akun pengguna berhasil dibuat",
+	})
+}
+
+// PUT /api/admin/users/:id
+func (h *AuthHandler) UpdateUser(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "ID pengguna tidak valid",
+		})
+	}
+
+	var req models.UpdateUserRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format data tidak valid",
+		})
+	}
+
+	req.FullName = sanitizeText(req.FullName)
+	req.TechnicianTeam = sanitizeText(req.TechnicianTeam)
+
+	if req.Role != "" && !isValidRole(req.Role) {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Peran tidak valid",
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	if err := h.authService.UpdateUser(ctx, id, req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Data pengguna berhasil diperbarui",
+	})
+}
+
+// DELETE /api/admin/users/:id
+func (h *AuthHandler) DeleteUser(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "ID pengguna tidak valid",
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	if err := h.authService.DeleteUser(ctx, id); err != nil {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"success": false,
+			"error":   "Pengguna tidak ditemukan",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Akun pengguna berhasil dihapus",
+	})
+}
+
+
+================================================================================
+FILE: backend-mitra-media/handlers/customer_handler.go
+================================================================================
+package handlers
+
+import (
+	"backend-mitra-media/models"
+	"backend-mitra-media/services"
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"math"
+	"net/http"
+	"net/url"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/gofiber/fiber/v2"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+type CustomerHandler struct {
+	service        *services.CustomerService
+	packageService *services.PackageService
+	notifService   *services.NotificationService
+}
+
+func NewCustomerHandler() *CustomerHandler {
+	return &CustomerHandler{
+		service:        services.NewCustomerService(),
+		packageService: services.NewPackageService(),
+		notifService:   services.NewNotificationService(),
+	}
+}
+
+func (h *CustomerHandler) resolvePackageFromDB(rawInput string, fallbackPrice int, activeOnly bool) (string, string, int) {
+	pkgID, pkgName, price := rawInput, rawInput, fallbackPrice
+	var pkgs []models.Package
+	var err error
+	if activeOnly {
+		pkgs, err = h.packageService.GetActivePackages()
+	} else {
+		pkgs, err = h.packageService.GetAllPackages()
+	}
+	if err != nil {
+		return pkgID, pkgName, price
+	}
+
+	lowerInput := strings.ToLower(rawInput)
+	for _, pkg := range pkgs {
+		if strings.EqualFold(pkg.ID, rawInput) ||
+			strings.EqualFold(pkg.Name, rawInput) ||
+			strings.Contains(lowerInput, strings.ToLower(pkg.Name)) {
+			pkgID = pkg.ID
+			if strings.EqualFold(pkg.ID, rawInput) {
+				pkgName = pkg.Name
+			}
+			if price <= 0 {
+				price = pkg.Price
+			}
+			break
+		}
+	}
+	return pkgID, pkgName, price
+}
+
+func handleCustomerUpdateError(c *fiber.Ctx, action string, err error) error {
+	log.Printf("[ERROR] %s: %v", action, err)
+	if status.Code(err) == codes.NotFound {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"status":  "error",
+			"success": false,
+			"message": "Data pelanggan tidak ditemukan",
+			"error":   "Data pelanggan tidak ditemukan",
+		})
+	}
+	return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+		"status":  "error",
+		"success": false,
+		"message": "Gagal menyimpan data pelanggan. Silakan coba lagi.",
+		"error":   "Gagal menyimpan data pelanggan. Silakan coba lagi.",
+	})
+}
+
+func sanitizeText(input string) string {
+	trimmed := strings.TrimSpace(input)
+	replacer := strings.NewReplacer("<", "", ">", "")
+	return replacer.Replace(trimmed)
+}
+
+func normalizePhoneID(raw string) string {
+	digits := regexp.MustCompile(`\D`).ReplaceAllString(strings.TrimSpace(raw), "")
+	if strings.HasPrefix(digits, "628") {
+		return "0" + digits[2:]
+	}
+	return digits
+}
+
+func (h *CustomerHandler) getActiveCustomerOrError(ctx context.Context, c *fiber.Ctx, id string) (*models.Customer, error) {
+	cust, err := h.service.GetCustomerById(ctx, id)
+	if err != nil {
+		return nil, handleCustomerUpdateError(c, "GetCustomerById", err)
+	}
+	if cust.IsDeleted {
+		return nil, c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"status":  "error",
+			"success": false,
+			"message": "Data pelanggan tidak ditemukan atau sudah dihapus",
+			"error":   "Data pelanggan tidak ditemukan atau sudah dihapus",
+		})
+	}
+	return cust, nil
+}
+
+// getActorLabel mengambil identitas staf yang login dari context middleware
+func getActorLabel(c *fiber.Ctx) string {
+	name, _ := c.Locals("actorName").(string)
+	username, _ := c.Locals("actorUsername").(string)
+	if name != "" && username != "" {
+		return fmt.Sprintf("%s (%s)", name, username)
+	}
+	if name != "" {
+		return name
+	}
+	if username != "" {
+		return username
+	}
+	return "system"
+}
+
+func cleanZeroTime(t *time.Time) *time.Time {
+	if t == nil || t.IsZero() || t.Year() <= 1 {
+		return nil
+	}
+	return t
+}
+
+func normalizeCustomerForResponse(cust *models.Customer) {
+	if cust == nil {
+		return
+	}
+	cust.PaymentDate = cleanZeroTime(cust.PaymentDate)
+	cust.ScheduledDate = cleanZeroTime(cust.ScheduledDate)
+	cust.ReportSubmittedAt = cleanZeroTime(cust.ReportSubmittedAt)
+	cust.CompletedAt = cleanZeroTime(cust.CompletedAt)
+	cust.DeletedAt = cleanZeroTime(cust.DeletedAt)
+
+	if cust.SelectedPackage == "" && cust.SelectedPackageName != "" {
+		cust.SelectedPackage = cust.SelectedPackageName
+	}
+	if cust.RevisionReason == "" && cust.NeedsRevision && cust.AdminFeedback != "" {
+		cust.RevisionReason = cust.AdminFeedback
+	}
+}
+
+// POST /api/customers/register
+func (h *CustomerHandler) RegisterFromWebForm(c *fiber.Ctx) error {
+	var req models.RegisterCustomerRequest
+	contentType := c.Get("Content-Type")
+	var err error
+	if strings.Contains(contentType, "application/json") {
+		err = c.BodyParser(&req)
+	} else {
+		body := string(c.Body())
+		err = json.Unmarshal([]byte(body), &req)
+	}
+	if err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Format data tidak valid",
+		})
+	}
+
+	req.Nama = sanitizeText(req.Nama)
+	req.NoHP = normalizePhoneID(req.NoHP)
+	req.Paket = sanitizeText(req.Paket)
+	req.Alamat = sanitizeText(req.Alamat)
+	req.DetailAlamat = sanitizeText(req.DetailAlamat)
+
+	if len(req.Nama) < 3 || len(req.Nama) > 100 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Nama harus 3-100 karakter",
+		})
+	}
+
+	matched, _ := regexp.MatchString(`^08[0-9]{8,11}$`, req.NoHP)
+	if !matched {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Format nomor HP tidak valid (harus 08xxx, 10-13 digit)",
+		})
+	}
+
+	req.PaketID = strings.TrimSpace(req.PaketID)
+	req.Paket = sanitizeText(req.Paket)
+
+	if req.PaketID == "" && (req.Paket == "" || len(req.Paket) > 120) {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Paket layanan tidak valid",
+		})
+	}
+
+	if len(req.Alamat) < 5 || len(req.Alamat) > 300 || len(req.DetailAlamat) > 200 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Panjang alamat tidak valid (5-300 karakter)",
+		})
+	}
+
+	koordinatParts := strings.Split(req.Koordinat, ",")
+	if len(koordinatParts) != 2 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Format koordinat tidak valid",
+		})
+	}
+
+	lat, err1 := strconv.ParseFloat(strings.TrimSpace(koordinatParts[0]), 64)
+	lng, err2 := strconv.ParseFloat(strings.TrimSpace(koordinatParts[1]), 64)
+	if err1 != nil || err2 != nil || math.IsNaN(lat) || math.IsInf(lat, 0) || math.IsNaN(lng) || math.IsInf(lng, 0) {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Koordinat tidak valid",
+		})
+	}
+
+	if lat < -11.0 || lat > 6.0 || lng < 95.0 || lng > 141.0 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Koordinat di luar wilayah Indonesia",
+		})
+	}
+
+	var selectedPkg *models.Package
+	var pkgErr error
+
+	if req.PaketID != "" {
+		selectedPkg, pkgErr = h.packageService.GetPackageByID(req.PaketID, true)
+	} else {
+		selectedPkg, pkgErr = h.packageService.GetPackageByName(req.Paket, true)
+	}
+
+	if pkgErr != nil || selectedPkg == nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status":  "error",
+			"message": "Paket tidak valid atau tidak aktif",
+		})
+	}
+
+	if selectedPkg.Price <= 0 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status":  "error",
+			"message": "Paket tidak memiliki harga valid",
+		})
+	}
+
+	selectedPkgID := selectedPkg.ID
+	selectedPkgName := selectedPkg.Name
+	price := selectedPkg.Price
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	id := fmt.Sprintf("REG-%d", time.Now().UnixNano())
+
+	fullAddress := req.Alamat
+	if req.DetailAlamat != "" {
+		fullAddress = fullAddress + ", " + req.DetailAlamat
+	}
+
+	nearestODP, distMeter := h.service.FindNearestODP(ctx, lat, lng)
+
+	customer := models.Customer{
+		ID:                  id,
+		FullName:            req.Nama,
+		PhoneNumber:         req.NoHP,
+		Address:             fullAddress,
+		DetailAlamat:        req.DetailAlamat,
+		Latitude:            lat,
+		Longitude:           lng,
+		SelectedPackageId:   selectedPkgID,
+		SelectedPackageName: selectedPkgName,
+		SelectedPackage:     selectedPkgName,
+		PackagePrice:        price,
+		NearestOdpCode:      nearestODP,
+		DistanceToOdpMeter:  float64(distMeter),
+		Status:              models.StatusMenungguJadwal,
+		PaymentStatus:       models.PaymentBelumBayar,
+		IsPackageVerified:   false,
+		RevisionCount:       0,
+		RevisionHistory:     []models.RevisionLog{},
+		NeedsRevision:       false,
+		CreatedAt:           time.Now(),
+		UpdatedAt:           time.Now(),
+	}
+
+	registrationCode, err := h.service.RegisterCustomerWithCode(ctx, &customer)
+	if err != nil {
+		log.Printf("[ERROR] RegisterCustomer: %v", err)
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"status": "error", "message": "Gagal menyimpan data pelanggan. Silakan coba lagi.",
+		})
+	}
+	h.notifService.SendToTopic("role-admin", "📋 Pendaftar Baru",
+		fmt.Sprintf("%s mendaftar paket %s", req.Nama, selectedPkgName),
+		map[string]string{
+			"type":       "new_registration",
+			"role":       "admin",
+			"customerId": id,
+		})
+
+	return c.Status(http.StatusCreated).JSON(fiber.Map{
+		"status":        "success",
+		"id_registrasi": registrationCode,
+		"message":       "Pendaftaran berhasil",
+	})
+}
+
+func (h *CustomerHandler) RegisterInfo(c *fiber.Ctx) error {
+	return c.JSON(fiber.Map{
+		"status":  "info",
+		"message": "Endpoint ini menerima POST request untuk registrasi customer",
+		"method":  "POST",
+	})
+}
+
+func (h *CustomerHandler) GetStatusByCode(c *fiber.Ctx) error {
+	code := strings.ToUpper(strings.TrimSpace(c.Params("code")))
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	customer, err := h.service.GetCustomerByRegistrationCode(ctx, code)
+	if err != nil {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"status": "error", "message": "Kode registrasi tidak ditemukan",
+		})
+	}
+	return c.JSON(fiber.Map{"status": "success", "data": formatCustomerResponse(customer)})
+}
+
+func (h *CustomerHandler) GetStatusByPhone(c *fiber.Ctx) error {
+	rawPhone, err := url.PathUnescape(c.Params("phone"))
+	if err != nil {
+		rawPhone = c.Params("phone")
+	}
+	phone := normalizePhoneID(rawPhone)
+	if phone == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Nomor HP tidak valid",
+		})
+	}
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	customer, err := h.service.GetCustomerByPhoneNumber(ctx, phone)
+	if err != nil {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"status": "error", "message": "Nomor HP tidak ditemukan",
+		})
+	}
+	return c.JSON(fiber.Map{"status": "success", "data": formatCustomerResponse(customer)})
+}
+
+func (h *CustomerHandler) GetAllCustomers(c *fiber.Ctx) error {
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	customers, err := h.service.GetAllCustomers(ctx)
+	if err != nil {
+		log.Printf("[ERROR] GetAllCustomers: %v", err)
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"status": "error", "message": "Gagal mengambil data pelanggan. Silakan coba lagi.",
+		})
+	}
+
+	for i := range customers {
+		normalizeCustomerForResponse(&customers[i])
+	}
+
+	return c.JSON(fiber.Map{"success": true, "data": customers, "count": len(customers)})
+}
+
+func (h *CustomerHandler) GetCustomerById(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	customer, err := h.service.GetCustomerById(ctx, id)
+	if err != nil || customer.IsDeleted {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{
+			"success": false, "error": "Customer tidak ditemukan",
+		})
+	}
+	normalizeCustomerForResponse(customer)
+	return c.JSON(fiber.Map{"success": true, "data": customer})
+}
+
+func parseFlexibleInt(raw interface{}) int {
+	switch v := raw.(type) {
+	case float64:
+		return int(v)
+	case int:
+		return v
+	case string:
+		digits := regexp.MustCompile(`\D`).ReplaceAllString(v, "")
+		if n, err := strconv.Atoi(digits); err == nil {
+			return n
+		}
+	}
+	return 0
+}
+
+// PUT /api/admin/customers/:id/verify-payment
+func (h *CustomerHandler) VerifyPayment(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	var req struct {
+		PaymentStatus       string `json:"paymentStatus"`
+		PaymentMethod       string `json:"paymentMethod"`
+		IsPackageVerified   *bool  `json:"isPackageVerified"`
+		UpdatedPackageID    string `json:"updatedPackageId"`
+		SelectedPackageID   string `json:"selectedPackageId"`
+		UpdatedPackage      string `json:"updatedPackage"`
+		SelectedPackageName string `json:"selectedPackageName"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "Invalid request"})
+	}
+
+	rawPkg := strings.TrimSpace(req.UpdatedPackage)
+	if rawPkg == "" {
+		rawPkg = strings.TrimSpace(req.SelectedPackageName)
+	}
+
+	cleanPkg := sanitizeText(rawPkg)
+
+	pkgID := strings.TrimSpace(req.UpdatedPackageID)
+	if pkgID == "" {
+		pkgID = strings.TrimSpace(req.SelectedPackageID)
+	}
+
+	rawStatus := strings.TrimSpace(req.PaymentStatus)
+	normalizedStatus := ""
+
+	switch rawStatus {
+	case string(models.PaymentBelumBayar), "belum_bayar":
+		normalizedStatus = string(models.PaymentBelumBayar)
+	case string(models.PaymentSudahBayar), "sudah_bayar":
+		normalizedStatus = string(models.PaymentSudahBayar)
+	case "":
+		if cleanPkg == "" && pkgID == "" {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+				"error": "Status pembayaran atau paket baru wajib diisi",
+			})
+		}
+	default:
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Status pembayaran tidak valid",
+		})
+	}
+
+	updates := map[string]interface{}{
+		"verifiedBy": getActorLabel(c),
+	}
+
+	if req.IsPackageVerified != nil {
+		updates["isPackageVerified"] = *req.IsPackageVerified
+	}
+
+	if normalizedStatus != "" {
+		updates["paymentStatus"] = normalizedStatus
+	}
+
+	if cleanMethod := sanitizeText(req.PaymentMethod); cleanMethod != "" {
+		updates["paymentMethod"] = cleanMethod
+	}
+
+	if pkgID != "" {
+		pkg, err := h.packageService.GetPackageByID(pkgID, false)
+		if err != nil {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+				"error": "Paket tidak valid atau tidak ditemukan",
+			})
+		}
+
+		updates["selectedPackageId"] = pkg.ID
+		updates["selectedPackageName"] = pkg.Name
+		updates["selectedPackage"] = pkg.Name
+		updates["packagePrice"] = pkg.Price
+	} else if cleanPkg != "" {
+		pkg, err := h.packageService.GetPackageByName(cleanPkg, false)
+		if err != nil {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+				"error": "Paket tidak valid atau tidak ditemukan",
+			})
+		}
+
+		updates["selectedPackageId"] = pkg.ID
+		updates["selectedPackageName"] = pkg.Name
+		updates["selectedPackage"] = pkg.Name
+		updates["packagePrice"] = pkg.Price
+	}
+
+	if _, respErr := h.getActiveCustomerOrError(ctx, c, id); respErr != nil {
+		return respErr
+	}
+
+	if normalizedStatus == string(models.PaymentSudahBayar) {
+		now := time.Now()
+		updates["paymentDate"] = &now
+	} else if normalizedStatus == string(models.PaymentBelumBayar) {
+		updates["paymentDate"] = nil
+		updates["paymentMethod"] = ""
+	}
+
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "VerifyPayment", err)
+	}
+
+	if req.IsPackageVerified != nil && *req.IsPackageVerified {
+		cust, _ := h.service.GetCustomerById(ctx, id)
+		if cust != nil {
+			h.notifService.SendToTopic("role-leader", "✅ Pendaftaran Di-ACC",
+				fmt.Sprintf("%s siap untuk dijadwalkan teknisi", cust.FullName),
+				map[string]string{
+					"type":       "ready_schedule",
+					"role":       "leader",
+					"customerId": id,
+				})
+		}
+	}
+
+	return c.JSON(fiber.Map{"success": true, "message": "Data paket dan pembayaran diperbarui"})
+}
+
+// PUT /api/admin/customers/:id/schedule
+// PUT /api/admin/customers/:id/schedule
+func (h *CustomerHandler) ScheduleTechnician(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "ID customer tidak valid"})
+	}
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+	var req struct {
+		ScheduledDate      string `json:"scheduledDate"`
+		ScheduledTimeSlot  string `json:"scheduledTimeSlot"`
+		AssignedTechnician string `json:"assignedTechnician"`
+		AdminNotes         string `json:"adminNotes"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "Invalid request"})
+	}
+	scheduledDate, err := time.Parse("2006-01-02", strings.TrimSpace(req.ScheduledDate))
+	if err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Format tanggal tidak valid. Gunakan format YYYY-MM-DD",
+		})
+	}
+	req.ScheduledTimeSlot = sanitizeText(req.ScheduledTimeSlot)
+	req.AssignedTechnician = sanitizeText(req.AssignedTechnician)
+	req.AdminNotes = sanitizeText(req.AdminNotes)
+	if req.ScheduledTimeSlot == "" || req.AssignedTechnician == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Jam pemasangan dan teknisi wajib diisi",
+		})
+	}
+	existing, respErr := h.getActiveCustomerOrError(ctx, c, id)
+	if respErr != nil {
+		return respErr
+	}
+	if !existing.IsPackageVerified {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Pelanggan belum di-ACC oleh Admin",
+		})
+	}
+	if existing.Status != models.StatusMenungguJadwal && existing.Status != models.StatusDijadwalkan {
+		return c.Status(http.StatusConflict).JSON(fiber.Map{
+			"success": false,
+			"error":   "Jadwal hanya dapat diatur saat status menungguJadwal atau dijadwalkan",
+		})
+	}
+	canonicalNames, ok := h.service.ResolveTechnicianNames(ctx, req.AssignedTechnician)
+	if !ok {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Satu atau lebih teknisi tidak terdaftar/aktif di sistem",
+		})
+	}
+	updates := map[string]interface{}{
+		"status":             models.StatusDijadwalkan,
+		"scheduledDate":      &scheduledDate,
+		"scheduledTimeSlot":  req.ScheduledTimeSlot,
+		"assignedTechnician": canonicalNames,
+		"scheduledBy":        getActorLabel(c),
+		"adminNotes":         req.AdminNotes,
+		"needsRevision":      false,
+	}
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "ScheduleTechnician", err)
+	}
+	topics := services.GetTechnicianTopics(canonicalNames)
+	cust, _ := h.service.GetCustomerById(ctx, id)
+	if cust != nil {
+		for _, topic := range topics {
+			h.notifService.SendToTopic(topic, "📋🛠️ Tugas Instalasi Baru",
+				fmt.Sprintf("Jadwal %s pada %s %s", cust.FullName, req.ScheduledDate, req.ScheduledTimeSlot),
+				map[string]string{
+					"type":               "new_job",
+					"role":               "technician",
+					"customerId":         id,
+					"assignedTechnician": canonicalNames,
+				})
+		}
+	}
+	return c.JSON(fiber.Map{"success": true, "message": "Teknisi dijadwalkan"})
+}
+
+// PUT /api/technician/jobs/:id/start
+// PUT /api/technician/jobs/:id/start
+func (h *CustomerHandler) StartInstallation(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "ID customer tidak valid"})
+	}
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+	existing, respErr := h.getActiveCustomerOrError(ctx, c, id)
+	if respErr != nil {
+		return respErr
+	}
+	if existing.Status != models.StatusDijadwalkan {
+		return c.Status(http.StatusConflict).JSON(fiber.Map{
+			"success": false,
+			"error":   "Instalasi hanya bisa dimulai dari status dijadwalkan",
+		})
+	}
+	if claims, ok := c.Locals("userClaims").(*services.AuthClaims); ok && claims.Role == models.RoleTechnician {
+		myFullName := strings.ToLower(strings.TrimSpace(claims.FullName))
+		myUsername := strings.ToLower(strings.TrimSpace(claims.Username))
+		assignedRaw := strings.ToLower(strings.TrimSpace(existing.AssignedTechnician))
+		assignedParts := strings.Split(assignedRaw, ",")
+		authorized := false
+		for _, part := range assignedParts {
+			trimmed := strings.TrimSpace(part)
+			if trimmed == "" {
+				continue
+			}
+			if trimmed == myFullName || trimmed == myUsername ||
+				strings.Contains(trimmed, myFullName) || strings.Contains(myFullName, trimmed) {
+				authorized = true
+				break
+			}
+		}
+		if !authorized && assignedRaw != "" {
+			return c.Status(http.StatusForbidden).JSON(fiber.Map{
+				"success": false,
+				"error":   "Tugas ini bukan milik Anda",
+			})
+		}
+	}
+	updates := map[string]interface{}{
+		"status": models.StatusProgresInstalasi,
+	}
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "StartInstallation", err)
+	}
+	return c.JSON(fiber.Map{"success": true, "message": "Instalasi dimulai"})
+}
+
+// PUT /api/technician/jobs/:id/submit-report
+// PUT /api/technician/jobs/:id/submit-report
+func (h *CustomerHandler) SubmitTechnicianReport(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "ID customer tidak valid"})
+	}
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+	var req struct {
+		ModemSerialNumber     string  `json:"modemSerialNumber"`
+		OdpPortUsed           string  `json:"odpPortUsed"`
+		OpticalAttenuationDbm float64 `json:"opticalAttenuationDbm"`
+		InstallationPhotoUrl  string  `json:"installationPhotoUrl"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "Invalid request"})
+	}
+	req.ModemSerialNumber = sanitizeText(req.ModemSerialNumber)
+	req.OdpPortUsed = sanitizeText(req.OdpPortUsed)
+	req.InstallationPhotoUrl = strings.TrimSpace(req.InstallationPhotoUrl)
+	if req.ModemSerialNumber == "" || req.OdpPortUsed == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Serial number modem dan port ODP wajib diisi",
+		})
+	}
+	if req.OdpPortUsed == "-" || len(req.OdpPortUsed) < 3 || len(req.OdpPortUsed) > 80 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Port ODP tidak valid. Isi contoh: ODP-MMD-PST-01 / Port 3",
+		})
+	}
+	if req.OpticalAttenuationDbm < -25.5 || req.OpticalAttenuationDbm > -14.0 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "Redaman tidak memenuhi standar"})
+	}
+	if req.InstallationPhotoUrl == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Foto instalasi wajib dilampirkan",
+		})
+	}
+	isHTTPURL := strings.HasPrefix(req.InstallationPhotoUrl, "https://") ||
+		strings.HasPrefix(req.InstallationPhotoUrl, "http://")
+	isBase64Image := strings.HasPrefix(req.InstallationPhotoUrl, "data:image/jpeg;base64,") ||
+		strings.HasPrefix(req.InstallationPhotoUrl, "data:image/jpg;base64,") ||
+		strings.HasPrefix(req.InstallationPhotoUrl, "data:image/png;base64,") ||
+		strings.HasPrefix(req.InstallationPhotoUrl, "data:image/webp;base64,")
+	if !isHTTPURL && !isBase64Image {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Format foto instalasi tidak valid. Gunakan URL http/https atau gambar Base64 yang valid.",
+		})
+	}
+	if isBase64Image && len(req.InstallationPhotoUrl) > 900000 {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Ukuran foto Base64 terlalu besar untuk disimpan langsung. Gunakan upload file foto.",
+		})
+	}
+	existing, respErr := h.getActiveCustomerOrError(ctx, c, id)
+	if respErr != nil {
+		return respErr
+	}
+	if existing.Status != models.StatusProgresInstalasi {
+		return c.Status(http.StatusConflict).JSON(fiber.Map{
+			"success": false,
+			"error":   "Laporan hanya dapat dikirim saat status progresInstalasi",
+		})
+	}
+	if claims, ok := c.Locals("userClaims").(*services.AuthClaims); ok && claims.Role == models.RoleTechnician {
+		myFullName := strings.ToLower(strings.TrimSpace(claims.FullName))
+		myUsername := strings.ToLower(strings.TrimSpace(claims.Username))
+		assignedRaw := strings.ToLower(strings.TrimSpace(existing.AssignedTechnician))
+		assignedParts := strings.Split(assignedRaw, ",")
+		authorized := false
+		for _, part := range assignedParts {
+			trimmed := strings.TrimSpace(part)
+			if trimmed == "" {
+				continue
+			}
+			if trimmed == myFullName || trimmed == myUsername ||
+				strings.Contains(trimmed, myFullName) || strings.Contains(myFullName, trimmed) {
+				authorized = true
+				break
+			}
+		}
+		if !authorized && assignedRaw != "" {
+			return c.Status(http.StatusForbidden).JSON(fiber.Map{
+				"success": false,
+				"error":   "Tugas ini bukan milik Anda",
+			})
+		}
+	}
+	if existing.NeedsRevision &&
+		existing.PreviousInstallationPhotoUrl != "" &&
+		req.InstallationPhotoUrl == existing.PreviousInstallationPhotoUrl {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"error": "Tugas berstatus revisi: wajib melampirkan foto bukti baru yang berbeda dari foto sebelumnya",
+		})
+	}
+	now := time.Now()
+	updates := map[string]interface{}{
+		"status":                models.StatusMenungguVerifikasi,
+		"modemSerialNumber":     req.ModemSerialNumber,
+		"odpPortUsed":           req.OdpPortUsed,
+		"opticalAttenuationDbm": req.OpticalAttenuationDbm,
+		"installationPhotoUrl":  req.InstallationPhotoUrl,
+		"reportSubmittedAt":     &now,
+		"revisionReason":        "",
+		"needsRevision":         false,
+	}
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "SubmitTechnicianReport", err)
+	}
+	h.notifService.SendToTopic("role-leader", "📋📸 Laporan Instalasi Masuk",
+		fmt.Sprintf("%s telah menyelesaikan instalasi, perlu verifikasi SOP", existing.FullName),
+		map[string]string{
+			"type":       "verify_report",
+			"role":       "leader",
+			"customerId": id,
+		})
+	return c.JSON(fiber.Map{"success": true, "message": "Laporan dikirim ke admin"})
+}
+
+// PUT /api/admin/customers/:id/approve
+func (h *CustomerHandler) ApproveReport(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "ID customer tidak valid"})
+	}
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+	var req struct {
+		AdminFeedback string `json:"adminFeedback"`
+	}
+	_ = c.BodyParser(&req)
+	feedback := sanitizeText(req.AdminFeedback)
+	if feedback == "" {
+		feedback = "Laporan disetujui admin. Layanan aktif."
+	}
+	existing, respErr := h.getActiveCustomerOrError(ctx, c, id)
+	if respErr != nil {
+		return respErr
+	}
+	if existing.Status != models.StatusMenungguVerifikasi {
+		return c.Status(http.StatusConflict).JSON(fiber.Map{
+			"success": false,
+			"error":   "Laporan hanya dapat disetujui saat status menungguVerifikasi",
+		})
+	}
+	now := time.Now()
+	updates := map[string]interface{}{
+		"status":         models.StatusSelesai,
+		"adminFeedback":  feedback,
+		"revisionReason": "",
+		"needsRevision":  false,
+		"approvedBy":     getActorLabel(c),
+		"completedAt":    &now,
+	}
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "ApproveReport", err)
+	}
+	topics := services.GetTechnicianTopics(existing.AssignedTechnician)
+	for _, topic := range topics {
+		h.notifService.SendToTopic(topic, "✅ Instalasi Disetujui",
+			fmt.Sprintf("Laporan %s telah disetujui. Layanan aktif!", existing.FullName),
+			map[string]string{
+				"type":               "job_approved",
+				"role":               "technician",
+				"customerId":         id,
+				"assignedTechnician": existing.AssignedTechnician,
+			})
+	}
+	return c.JSON(fiber.Map{"success": true, "message": "Laporan disetujui"})
+}
+
+// PUT /api/admin/customers/:id/request-revision
+// PUT /api/admin/customers/:id/request-revision
+func (h *CustomerHandler) RequestRevision(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "ID customer tidak valid"})
+	}
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+	var req struct {
+		RevisionReason string `json:"revisionReason"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "Invalid request"})
+	}
+	reason := sanitizeText(req.RevisionReason)
+	if reason == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "Alasan revisi wajib diisi"})
+	}
+	existing, respErr := h.getActiveCustomerOrError(ctx, c, id)
+	if respErr != nil {
+		return respErr
+	}
+	if existing.Status != models.StatusMenungguVerifikasi {
+		return c.Status(http.StatusConflict).JSON(fiber.Map{
+			"success": false,
+			"error":   "Revisi hanya dapat diminta saat status menungguVerifikasi",
+		})
+	}
+	actor := getActorLabel(c)
+	revisionCount := existing.RevisionCount + 1
+	history := append(existing.RevisionHistory, models.RevisionLog{
+		Reason:           reason,
+		PreviousPhotoUrl: existing.InstallationPhotoUrl,
+		RequestedBy:      actor,
+		RequestedAt:      time.Now(),
+	})
+	updates := map[string]interface{}{
+		"status":                       models.StatusProgresInstalasi,
+		"adminFeedback":                reason,
+		"revisionReason":               reason,
+		"revisionCount":                revisionCount,
+		"revisionHistory":              history,
+		"revisionRequestedBy":          actor,
+		"previousInstallationPhotoUrl": existing.InstallationPhotoUrl,
+		"needsRevision":                true,
+	}
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "RequestRevision", err)
+	}
+	topics := services.GetTechnicianTopics(existing.AssignedTechnician)
+	for _, topic := range topics {
+		h.notifService.SendToTopic(topic, "⚠️📸 Laporan Perlu Revisi",
+			fmt.Sprintf("Laporan %s dikembalikan. Alasan: %s", existing.FullName, reason),
+			map[string]string{
+				"type":               "revision_needed",
+				"role":               "technician",
+				"customerId":         id,
+				"assignedTechnician": existing.AssignedTechnician,
+			})
+	}
+	return c.JSON(fiber.Map{"success": true, "message": "Laporan dikembalikan ke teknisi"})
+}
+
+// DELETE /api/admin/customers/:id
+func (h *CustomerHandler) DeleteCustomer(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "ID customer tidak valid",
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	now := time.Now()
+	updates := map[string]interface{}{
+		"isDeleted":     true,
+		"deletedAt":     &now,
+		"deletedBy":     getActorLabel(c),
+		"deletedReason": "rejected_or_deleted_by_admin",
+	}
+
+	if err := h.service.UpdateCustomerFields(ctx, id, updates); err != nil {
+		return handleCustomerUpdateError(c, "DeleteCustomer", err)
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Data pelanggan ditandai sebagai dihapus/ditolak",
+	})
+}
+
+// GET /api/technician/jobs/:technician
+func (h *CustomerHandler) GetJobsForTechnician(c *fiber.Ctx) error {
+	technician, err := url.PathUnescape(c.Params("technician"))
+	if err != nil {
+		technician = c.Params("technician")
+	}
+	technician = strings.TrimSpace(technician)
+	if technician == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"status": "error", "message": "Nama teknisi tidak valid",
+		})
+	}
+
+	ctx, cancel := context.WithTimeout(c.UserContext(), 10*time.Second)
+	defer cancel()
+
+	jobs, err := h.service.GetCustomersByTechnician(ctx, technician)
+	if err != nil {
+		log.Printf("[ERROR] GetJobsForTechnician: %v", err)
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"status": "error", "message": "Gagal mengambil data tugas teknisi.",
+		})
+	}
+
+	for i := range jobs {
+		normalizeCustomerForResponse(&jobs[i])
+	}
+
+	return c.JSON(fiber.Map{"success": true, "data": jobs, "count": len(jobs)})
+}
+
+func formatCustomerResponse(customer *models.Customer) fiber.Map {
+	formatPtrDate := func(t *time.Time) interface{} {
+		if t == nil || t.IsZero() || t.Year() <= 1 {
+			return nil
+		}
+		return t.Format(time.RFC3339)
+	}
+	formatDate := func(t time.Time) interface{} {
+		if t.IsZero() || t.Year() <= 1 {
+			return nil
+		}
+		return t.Format(time.RFC3339)
+	}
+
+	return fiber.Map{
+		"registrationCode":             customer.RegistrationCode,
+		"fullName":                     customer.FullName,
+		"address":                      customer.Address,
+		"detailAlamat":                 customer.DetailAlamat,
+		"latitude":                     customer.Latitude,
+		"longitude":                    customer.Longitude,
+		"selectedPackageName":          customer.SelectedPackageName,
+		"selectedPackage":              customer.SelectedPackageName,
+		"packagePrice":                 customer.PackagePrice,
+		"status":                       customer.Status,
+		"paymentStatus":                customer.PaymentStatus,
+		"assignedTechnician":           customer.AssignedTechnician,
+		"scheduledDate":                formatPtrDate(customer.ScheduledDate),
+		"scheduledTimeSlot":            customer.ScheduledTimeSlot,
+		"odpPortUsed":                  customer.OdpPortUsed,
+		"opticalAttenuationDbm":        customer.OpticalAttenuationDbm,
+		"previousInstallationPhotoUrl": customer.PreviousInstallationPhotoUrl,
+		"adminNotes":                   customer.AdminNotes,
+		"adminFeedback":                customer.AdminFeedback,
+		"revisionReason":               customer.RevisionReason,
+		"revisionCount":                customer.RevisionCount,
+		"needsRevision":                customer.NeedsRevision,
+		"completedAt":                  formatPtrDate(customer.CompletedAt),
+		"createdAt":                    formatDate(customer.CreatedAt),
+		"updatedAt":                    formatDate(customer.UpdatedAt),
+	}
+}
+
+func parsePaketString(paket string) (name string, speed int, price int) {
+	name = strings.TrimSpace(paket)
+	speed = 0
+	price = 0
+
+	reSpeed := regexp.MustCompile(`(?i)(\d+(?:[.,]\d+)?)\s*(gbps|mbps)`)
+	if m := reSpeed.FindStringSubmatch(paket); len(m) >= 3 {
+		numStr := strings.ReplaceAll(m[1], ",", ".")
+		if val, err := strconv.ParseFloat(numStr, 64); err == nil {
+			if strings.ToLower(m[2]) == "gbps" {
+				speed = int(math.Round(val * 1000))
+			} else {
+				speed = int(math.Round(val))
+			}
+		}
+	}
+
+	rePrice := regexp.MustCompile(`(?i)(?:rp\.?\s*(\d+(?:[.,]\d+)*)\s*(rb|ribu|k|jt|juta)?|(\d+(?:[.,]\d+)*)\s*(rb|ribu|k|jt|juta)\b)`)
+	if m := rePrice.FindStringSubmatch(paket); len(m) > 0 {
+		rawNum := m[1]
+		unit := strings.ToLower(m[2])
+		if rawNum == "" {
+			rawNum = m[3]
+			unit = strings.ToLower(m[4])
+		}
+		switch unit {
+		case "rb", "ribu", "k":
+			if val, err := strconv.ParseFloat(strings.ReplaceAll(rawNum, ",", "."), 64); err == nil {
+				price = int(math.Round(val * 1000))
+			}
+		case "jt", "juta":
+			if val, err := strconv.ParseFloat(strings.ReplaceAll(rawNum, ",", "."), 64); err == nil {
+				price = int(math.Round(val * 1000000))
+			}
+		default:
+			cleanDigits := strings.NewReplacer(".", "", ",", "").Replace(rawNum)
+			if p, err := strconv.Atoi(cleanDigits); err == nil {
+				price = p
+			}
+		}
+	}
+	return name, speed, price
+}
+
+
+================================================================================
+FILE: backend-mitra-media/handlers/package_handler.go
+================================================================================
+package handlers
+
+import (
+	"backend-mitra-media/models"
+	"backend-mitra-media/services"
+	"fmt"
+	"log"
+	"math"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"github.com/gofiber/fiber/v2"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+func sanitizeFeatures(features []string) []string {
+	cleaned := make([]string, 0, len(features))
+
+	for _, feature := range features {
+		feature = sanitizeText(feature)
+
+		if len(feature) > 120 {
+			feature = feature[:120]
+		}
+
+		if feature != "" {
+			cleaned = append(cleaned, feature)
+		}
+	}
+
+	return cleaned
+}
+
+func parsePackageSpeed(raw interface{}) (int, string) {
+	str := strings.TrimSpace(fmt.Sprintf("%v", raw))
+	re := regexp.MustCompile(`(?i)(\d+(?:[.,]\d+)?)\s*(gbps|mbps)?`)
+	match := re.FindStringSubmatch(str)
+	if len(match) < 2 {
+		return 0, ""
+	}
+
+	numStr := strings.ReplaceAll(match[1], ",", ".")
+	val, err := strconv.ParseFloat(numStr, 64)
+	if err != nil || val <= 0 {
+		return 0, ""
+	}
+
+	unit := ""
+	if len(match) >= 3 {
+		unit = strings.ToLower(match[2])
+	}
+
+	if unit == "gbps" {
+		return int(math.Round(val * 1000)), fmt.Sprintf("%g Gbps", val)
+	}
+	if unit == "" && val >= 1000 {
+		return int(math.Round(val)), fmt.Sprintf("%g Gbps", val/1000.0)
+	}
+	return int(math.Round(val)), fmt.Sprintf("%g Mbps", val)
+}
+
+func resolveRawSpeedInput(req models.CreatePackageRequest) interface{} {
+	if req.Speed != nil && fmt.Sprintf("%v", req.Speed) != "" && fmt.Sprintf("%v", req.Speed) != "0" {
+		return req.Speed
+	}
+	return req.SpeedMbps
+}
+
+type PackageHandler struct {
+	service *services.PackageService
+}
+
+func NewPackageHandler() *PackageHandler {
+	return &PackageHandler{
+		service: services.NewPackageService(),
+	}
+}
+
+// GET /api/packages - Untuk frontend (hanya paket aktif)
+func (h *PackageHandler) GetActivePackages(c *fiber.Ctx) error {
+	packages, err := h.service.GetActivePackages()
+	if err != nil {
+		log.Printf("[ERROR] GetActivePackages: %v", err)
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"error":   "Terjadi kesalahan pada server",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"data":    packages,
+	})
+}
+
+// GET /api/admin/packages - Untuk admin (semua paket)
+func (h *PackageHandler) GetAllPackages(c *fiber.Ctx) error {
+	packages, err := h.service.GetAllPackages()
+	if err != nil {
+		log.Printf("[ERROR] GetAllPackages: %v", err)
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"error":   "Terjadi kesalahan pada server",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"data":    packages,
+	})
+}
+
+// POST /api/admin/packages - Tambah paket baru
+func (h *PackageHandler) CreatePackage(c *fiber.Ctx) error {
+	var req models.CreatePackageRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "Invalid request body",
+		})
+	}
+
+	req.Name = sanitizeText(req.Name)
+	req.Description = sanitizeText(req.Description)
+	req.SpeedLabel = sanitizeText(req.SpeedLabel)
+	req.Features = sanitizeFeatures(req.Features)
+
+	if len(req.Features) > 10 {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "Features maksimal 10 poin",
+		})
+	}
+
+	speedInt, parsedLabel := parsePackageSpeed(resolveRawSpeedInput(req))
+	req.Speed = speedInt
+	if req.SpeedLabel == "" {
+		req.SpeedLabel = parsedLabel
+	}
+
+	if req.Name == "" || len(req.Name) > 100 || len(req.Description) > 300 || speedInt <= 0 || req.Price <= 0 {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "Name, speed, dan price wajib diisi dengan benar",
+		})
+	}
+
+	pkg, err := h.service.CreatePackage(req)
+	if err != nil {
+		log.Printf("[ERROR] CreatePackage: %v", err)
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"error":   "Terjadi kesalahan pada server",
+		})
+	}
+
+	return c.Status(201).JSON(fiber.Map{
+		"success": true,
+		"data":    pkg,
+		"message": "Paket berhasil ditambahkan",
+	})
+}
+
+// PUT /api/admin/packages/:id - Edit paket
+func (h *PackageHandler) UpdatePackage(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "ID paket tidak valid",
+		})
+	}
+
+	var req models.CreatePackageRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "Invalid request body",
+		})
+	}
+
+	req.Name = sanitizeText(req.Name)
+	req.Description = sanitizeText(req.Description)
+	req.SpeedLabel = sanitizeText(req.SpeedLabel)
+	req.Features = sanitizeFeatures(req.Features)
+
+	if len(req.Features) > 10 {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "Features maksimal 10 poin",
+		})
+	}
+
+	speedInt, parsedLabel := parsePackageSpeed(resolveRawSpeedInput(req))
+	req.Speed = speedInt
+	if req.SpeedLabel == "" {
+		req.SpeedLabel = parsedLabel
+	}
+
+	if req.Name == "" || len(req.Name) > 100 || len(req.Description) > 300 || speedInt <= 0 || req.Price <= 0 {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "Name, speed, dan price wajib diisi dengan benar",
+		})
+	}
+
+	err := h.service.UpdatePackage(id, req)
+	if err != nil {
+		log.Printf("[ERROR] UpdatePackage: %v", err)
+		if status.Code(err) == codes.NotFound {
+			return c.Status(404).JSON(fiber.Map{
+				"success": false,
+				"error":   "Paket tidak ditemukan",
+			})
+		}
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"error":   "Terjadi kesalahan pada server",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Paket berhasil diperbarui",
+	})
+}
+
+// DELETE /api/admin/packages/:id - Hapus paket permanen
+func (h *PackageHandler) DeletePackage(c *fiber.Ctx) error {
+	id := strings.TrimSpace(c.Params("id"))
+	if id == "" {
+		return c.Status(400).JSON(fiber.Map{
+			"success": false,
+			"error":   "ID paket tidak valid",
+		})
+	}
+
+	err := h.service.DeletePackage(id)
+	if err != nil {
+		log.Printf("[ERROR] DeletePackage: %v", err)
+		if status.Code(err) == codes.NotFound {
+			return c.Status(404).JSON(fiber.Map{
+				"success": false,
+				"error":   "Paket tidak ditemukan",
+			})
+		}
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"error":   "Terjadi kesalahan pada server",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Paket berhasil dihapus",
+	})
+}
+
+
+================================================================================
+FILE: backend-mitra-media/handlers/poster_handler.go
+================================================================================
+package handlers
+
+import (
+	"backend-mitra-media/models"
+	"backend-mitra-media/services"
+	"net/http"
+
+	"github.com/gofiber/fiber/v2"
+)
+
+type PosterHandler struct {
+	service *services.PosterService
+}
+
+func NewPosterHandler() *PosterHandler {
+	return &PosterHandler{
+		service: services.NewPosterService(),
+	}
+}
+
+// GET /api/poster  (Publik — dipakai oleh website frontend)
+func (h *PosterHandler) GetPublicPoster(c *fiber.Ctx) error {
+	poster, err := h.service.GetPoster(c.UserContext())
+	if err != nil {
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal mengambil data poster",
+		})
+	}
+	return c.JSON(fiber.Map{
+		"success": true,
+		"data":    poster,
+	})
+}
+
+// GET /api/admin/poster  (Admin — untuk Flutter)
+func (h *PosterHandler) GetAdminPoster(c *fiber.Ctx) error {
+	poster, err := h.service.GetPoster(c.UserContext())
+	if err != nil {
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal mengambil data poster",
+		})
+	}
+	return c.JSON(fiber.Map{
+		"success": true,
+		"data":    poster,
+	})
+}
+
+// PUT /api/admin/poster  (Admin — simpan / update)
+func (h *PosterHandler) SavePoster(c *fiber.Ctx) error {
+	var req models.SavePosterRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format data tidak valid",
+		})
+	}
+	req.ImageURL = sanitizeText(req.ImageURL)
+	req.Title = sanitizeText(req.Title)
+
+	if req.ImageURL == "" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "URL gambar brosur wajib diisi",
+		})
+	}
+
+	actor := getActorLabel(c)
+	poster, err := h.service.SavePoster(c.UserContext(), req, actor)
+	if err != nil {
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal menyimpan poster",
+		})
+	}
+	return c.JSON(fiber.Map{
+		"success": true,
+		"data":    poster,
+		"message": "Poster berhasil disimpan",
+	})
+}
+
+// DELETE /api/admin/poster  (Admin — hapus)
+func (h *PosterHandler) DeletePoster(c *fiber.Ctx) error {
+	if err := h.service.DeletePoster(c.UserContext()); err != nil {
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal menghapus poster",
+		})
+	}
+	return c.JSON(fiber.Map{
+		"success": true,
+		"message": "Poster berhasil dihapus",
+	})
+}
+
+
+================================================================================
+FILE: backend-mitra-media/handlers/upload_handler.go
+================================================================================
+package handlers
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+	"uuid"
+
+	"cloud.google.com/go/storage"
+	"github.com/gofiber/fiber/v2"
+	"google.golang.org/api/option"
+)
+
+type UploadHandler struct {
+	storageClient *storage.Client
+	bucketName    string
+}
+
+func NewUploadHandler() *UploadHandler {
+	ctx := context.Background()
+
+	var opts []option.ClientOption
+	if credJSON := strings.TrimSpace(os.Getenv("FIREBASE_CREDENTIALS_JSON")); credJSON != "" {
+		opts = append(opts, option.WithCredentialsJSON([]byte(credJSON)))
+	} else if _, err := os.Stat("./serviceAccountKey.json"); err == nil {
+		opts = append(opts, option.WithCredentialsFile("./serviceAccountKey.json"))
+	}
+
+	client, err := storage.NewClient(ctx, opts...)
+	if err != nil {
+		panic(fmt.Sprintf("Gagal inisialisasi Firebase Storage: %v", err))
+	}
+
+	bucketName := strings.TrimSpace(os.Getenv("FIREBASE_STORAGE_BUCKET"))
+	if bucketName == "" {
+		bucketName = "pendataan-pelanggan-65611.firebasestorage.app"
+	}
+
+	return &UploadHandler{
+		storageClient: client,
+		bucketName:    bucketName,
+	}
+}
+
+// uploadToFirebaseStorage mengupload file ke Firebase Storage dan return URL publik
+func (h *UploadHandler) uploadToFirebaseStorage(
+	ctx context.Context,
+	file io.Reader,
+	folder, filename, contentType string,
+) (string, error) {
+	bucket := h.storageClient.Bucket(h.bucketName)
+	objectPath := fmt.Sprintf("%s/%d_%s", folder, time.Now().UnixNano(), filename)
+	object := bucket.Object(objectPath)
+
+	downloadToken := uuid.New().String()
+
+	writer := object.NewWriter(ctx)
+	writer.ContentType = contentType
+	writer.CacheControl = "public, max-age=31536000"
+	writer.Metadata = map[string]string{
+		"uploaded_at":                   time.Now().Format(time.RFC3339),
+		"folder":                        folder,
+		"firebaseStorageDownloadTokens": downloadToken,
+	}
+
+	if _, err := io.Copy(writer, file); err != nil {
+		_ = writer.Close()
+		return "", fmt.Errorf("gagal upload ke Firebase Storage: %w", err)
+	}
+
+	if err := writer.Close(); err != nil {
+		return "", fmt.Errorf("gagal finalize upload: %w", err)
+	}
+
+	publicURL := fmt.Sprintf(
+		"https://firebasestorage.googleapis.com/v0/b/%s/o/%s?alt=media&token=%s",
+		h.bucketName,
+		url.PathEscape(objectPath),
+		downloadToken,
+	)
+
+	return publicURL, nil
+}
+
+// POST /api/uploads/installation-photo
+func (h *UploadHandler) UploadInstallationPhoto(c *fiber.Ctx) error {
+	fileHeader, err := c.FormFile("photo")
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "File foto tidak ditemukan. Gunakan field 'photo'.",
+		})
+	}
+
+	maxSize := int64(3 * 1024 * 1024)
+	if fileHeader.Size <= 0 || fileHeader.Size > maxSize {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Ukuran foto tidak valid atau terlalu besar. Maksimal 3 MB.",
+		})
+	}
+
+	ext := strings.ToLower(filepath.Ext(fileHeader.Filename))
+	allowedExt := map[string]bool{
+		".jpg":  true,
+		".jpeg": true,
+		".png":  true,
+		".webp": true,
+	}
+	if !allowedExt[ext] {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format foto tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.",
+		})
+	}
+
+	srcFile, err := fileHeader.Open()
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal membaca file foto yang diunggah.",
+		})
+	}
+	defer srcFile.Close()
+
+	headerBytes := make([]byte, 512)
+	n, _ := io.ReadFull(srcFile, headerBytes)
+	detectedMIME := http.DetectContentType(headerBytes[:n])
+	allowedMIME := map[string]bool{
+		"image/jpeg": true,
+		"image/png":  true,
+		"image/webp": true,
+	}
+	if !allowedMIME[detectedMIME] {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Isi file bukan gambar yang valid (JPG, PNG, atau WEBP).",
+		})
+	}
+
+	// Reset file pointer ke awal
+	// Reset file pointer ke awal
+	if _, err := srcFile.Seek(0, 0); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal memproses ulang file foto.",
+		})
+	}
+
+	filename := fmt.Sprintf("installation%s", ext)
+	publicURL, err := h.uploadToFirebaseStorage(c.UserContext(), srcFile, "installations", filename, detectedMIME)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"url":     publicURL,
+	})
+}
+
+// POST /api/uploads/poster
+func (h *UploadHandler) UploadPoster(c *fiber.Ctx) error {
+	fileHeader, err := c.FormFile("photo")
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "File foto tidak ditemukan. Gunakan field 'photo'.",
+		})
+	}
+
+	maxSize := int64(5 * 1024 * 1024)
+	if fileHeader.Size <= 0 || fileHeader.Size > maxSize {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Ukuran poster tidak valid atau terlalu besar. Maksimal 5 MB.",
+		})
+	}
+
+	ext := strings.ToLower(filepath.Ext(fileHeader.Filename))
+	allowedExt := map[string]bool{
+		".jpg":  true,
+		".jpeg": true,
+		".png":  true,
+		".webp": true,
+	}
+	if !allowedExt[ext] {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Format poster tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.",
+		})
+	}
+
+	srcFile, err := fileHeader.Open()
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal membaca file poster yang diunggah.",
+		})
+	}
+	defer srcFile.Close()
+
+	headerBytes := make([]byte, 512)
+	n, _ := io.ReadFull(srcFile, headerBytes)
+	detectedMIME := http.DetectContentType(headerBytes[:n])
+	allowedMIME := map[string]bool{
+		"image/jpeg": true,
+		"image/png":  true,
+		"image/webp": true,
+	}
+	if !allowedMIME[detectedMIME] {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"success": false,
+			"error":   "Isi file bukan gambar yang valid (JPG, PNG, atau WEBP).",
+		})
+	}
+
+	// Reset file pointer ke awal
+	// Reset file pointer ke awal
+	if _, err := srcFile.Seek(0, 0); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   "Gagal memproses ulang file poster.",
+		})
+	}
+
+	filename := fmt.Sprintf("poster%s", ext)
+	publicURL, err := h.uploadToFirebaseStorage(c.UserContext(), srcFile, "posters", filename, detectedMIME)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"success": false,
+			"error":   err.Error(),
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"url":     publicURL,
+	})
+}
+
+
+================================================================================
+FILE: backend-mitra-media/models/customer.go
+================================================================================
+package models
+
+import (
+	"time"
+
+	"cloud.google.com/go/firestore"
+)
+
+type CustomerStatus string
+
+const (
+	StatusMenungguJadwal     CustomerStatus = "menungguJadwal"
+	StatusDijadwalkan        CustomerStatus = "dijadwalkan"
+	StatusProgresInstalasi   CustomerStatus = "progresInstalasi"
+	StatusMenungguVerifikasi CustomerStatus = "menungguVerifikasi"
+	StatusSelesai            CustomerStatus = "selesai"
+)
+
+type PaymentStatus string
+
+const (
+	PaymentBelumBayar PaymentStatus = "belumBayar"
+	PaymentSudahBayar PaymentStatus = "sudahBayar"
+)
+
+type RevisionLog struct {
+	Reason           string    `json:"reason" firestore:"reason"`
+	PreviousPhotoUrl string    `json:"previousPhotoUrl,omitempty" firestore:"previousPhotoUrl,omitempty"`
+	RequestedBy      string    `json:"requestedBy,omitempty" firestore:"requestedBy,omitempty"`
+	RequestedAt      time.Time `json:"requestedAt" firestore:"requestedAt"`
+}
+
+type Customer struct {
+	ID               string  `json:"id" firestore:"id"`
+	RegistrationCode string  `json:"registrationCode" firestore:"registrationCode"`
+	FullName         string  `json:"fullName" firestore:"fullName"`
+	PhoneNumber      string  `json:"phoneNumber" firestore:"phoneNumber"`
+	Address          string  `json:"address" firestore:"address"`
+	DetailAlamat     string  `json:"detailAlamat,omitempty" firestore:"detailAlamat,omitempty"`
+	Latitude         float64 `json:"latitude" firestore:"latitude"`
+	Longitude        float64 `json:"longitude" firestore:"longitude"`
+
+	// Package info
+	SelectedPackageId   string `json:"selectedPackageId" firestore:"selectedPackageId"`
+	SelectedPackageName string `json:"selectedPackageName" firestore:"selectedPackageName"`
+	SelectedPackage     string `json:"selectedPackage,omitempty" firestore:"selectedPackage,omitempty"`
+	PackagePrice        int    `json:"packagePrice" firestore:"packagePrice"`
+
+	// Smart Coverage
+	NearestOdpCode     string  `json:"nearestOdpCode" firestore:"nearestOdpCode"`
+	DistanceToOdpMeter float64 `json:"distanceToOdpMeter" firestore:"distanceToOdpMeter"`
+
+	// Status
+	Status        CustomerStatus `json:"status" firestore:"status"`
+	PaymentStatus PaymentStatus  `json:"paymentStatus" firestore:"paymentStatus"`
+
+	// Verifikasi Admin & Audit Trail
+	IsPackageVerified bool       `json:"isPackageVerified" firestore:"isPackageVerified"`
+	VerifiedBy        string     `json:"verifiedBy,omitempty" firestore:"verifiedBy,omitempty"`
+	PaymentMethod     string     `json:"paymentMethod,omitempty" firestore:"paymentMethod,omitempty"`
+	PaymentDate       *time.Time `json:"paymentDate,omitempty" firestore:"paymentDate,omitempty"`
+
+	// Penjadwalan & Audit Trail
+	AssignedTechnician string     `json:"assignedTechnician,omitempty" firestore:"assignedTechnician,omitempty"`
+	ScheduledDate      *time.Time `json:"scheduledDate,omitempty" firestore:"scheduledDate,omitempty"`
+	ScheduledTimeSlot  string     `json:"scheduledTimeSlot,omitempty" firestore:"scheduledTimeSlot,omitempty"`
+	ScheduledBy        string     `json:"scheduledBy,omitempty" firestore:"scheduledBy,omitempty"`
+	AdminNotes         string     `json:"adminNotes,omitempty" firestore:"adminNotes,omitempty"`
+
+	// Eksekusi Teknis
+	ModemSerialNumber            string     `json:"modemSerialNumber,omitempty" firestore:"modemSerialNumber,omitempty"`
+	OdpPortUsed                  string     `json:"odpPortUsed,omitempty" firestore:"odpPortUsed,omitempty"`
+	OpticalAttenuationDbm        float64    `json:"opticalAttenuationDbm,omitempty" firestore:"opticalAttenuationDbm,omitempty"`
+	InstallationPhotoUrl         string     `json:"installationPhotoUrl,omitempty" firestore:"installationPhotoUrl,omitempty"`
+	PreviousInstallationPhotoUrl string     `json:"previousInstallationPhotoUrl,omitempty" firestore:"previousInstallationPhotoUrl,omitempty"`
+	ReportSubmittedAt            *time.Time `json:"reportSubmittedAt,omitempty" firestore:"reportSubmittedAt,omitempty"`
+
+	// Verifikasi Akhir, Revisi & Audit Trail
+	AdminFeedback       string        `json:"adminFeedback,omitempty" firestore:"adminFeedback,omitempty"`
+	RevisionReason      string        `json:"revisionReason,omitempty" firestore:"revisionReason,omitempty"`
+	RevisionCount       int           `json:"revisionCount" firestore:"revisionCount"`
+	RevisionHistory     []RevisionLog `json:"revisionHistory,omitempty" firestore:"revisionHistory,omitempty"`
+	RevisionRequestedBy string        `json:"revisionRequestedBy,omitempty" firestore:"revisionRequestedBy,omitempty"`
+	NeedsRevision       bool          `json:"needsRevision" firestore:"needsRevision"`
+	ApprovedBy          string        `json:"approvedBy,omitempty" firestore:"approvedBy,omitempty"`
+	CompletedAt         *time.Time    `json:"completedAt,omitempty" firestore:"completedAt,omitempty"`
+
+	CreatedAt time.Time `json:"createdAt" firestore:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt" firestore:"updatedAt"`
+
+	// Soft delete & Audit Trail
+	// Soft delete & Audit Trail
+	IsDeleted     bool       `json:"isDeleted" firestore:"isDeleted"`
+	DeletedAt     *time.Time `json:"deletedAt,omitempty" firestore:"deletedAt,omitempty"`
+	DeletedBy     string     `json:"deletedBy,omitempty" firestore:"deletedBy,omitempty"`
+	DeletedReason string     `json:"deletedReason,omitempty" firestore:"deletedReason,omitempty"`
+}
+
+type RegisterCustomerRequest struct {
+	Nama                string `json:"nama"`
+	NoHP                string `json:"no_hp"`
+	PaketID             string `json:"packageId"`
+	Paket               string `json:"paket"`
+	Koordinat           string `json:"koordinat"`
+	Alamat              string `json:"alamat"`
+	DetailAlamat        string `json:"detail_alamat"`
+	TurnstileToken      string `json:"turnstileToken,omitempty"`
+	CfTurnstileResponse string `json:"cf-turnstile-response,omitempty"`
+}
+
+var _ = firestore.DocumentRef{}
+
+
+================================================================================
+FILE: backend-mitra-media/models/package.go
+================================================================================
+package models
+
+import "time"
+
+type Package struct {
+	ID             string    `json:"id" firestore:"id"`
+	Name           string    `json:"name" firestore:"name"`
+	Speed          int       `json:"speed" firestore:"speed"`
+	SpeedMbps      int       `json:"speedMbps" firestore:"speedMbps"`
+	SpeedLabel     string    `json:"speedLabel" firestore:"speedLabel"`
+	Price          int       `json:"price" firestore:"price"`
+	FormattedPrice string    `json:"formattedPrice,omitempty" firestore:"-"`
+	Description    string    `json:"description" firestore:"description"`
+	Features       []string  `json:"features" firestore:"features"`
+	IsPopular      bool      `json:"isPopular" firestore:"isPopular"`
+	IsPromo        bool      `json:"isPromo" firestore:"isPromo"`
+	IsActive       bool      `json:"isActive" firestore:"isActive"`
+	SortOrder      int       `json:"sortOrder" firestore:"sortOrder"`
+	CreatedAt      time.Time `json:"createdAt" firestore:"createdAt"`
+	UpdatedAt      time.Time `json:"updatedAt" firestore:"updatedAt"`
+}
+
+type CreatePackageRequest struct {
+	Name        string      `json:"name"`
+	Speed       interface{} `json:"speed"`
+	SpeedMbps   interface{} `json:"speedMbps"`
+	SpeedLabel  string      `json:"speedLabel"`
+	Price       int         `json:"price"`
+	Description string      `json:"description"`
+	Features    []string    `json:"features"`
+	IsPopular   *bool       `json:"isPopular"`
+	IsPromo     *bool       `json:"isPromo"`
+	IsActive    *bool       `json:"isActive"`
+	SortOrder   *int        `json:"sortOrder"`
+}
+
+type UpdatePackageRequest = CreatePackageRequest
+
+
+================================================================================
+FILE: backend-mitra-media/models/poster.go
+================================================================================
+package models
+
+import "time"
+
+// Poster adalah dokumen tunggal di collection "settings" dengan ID "promo_poster"
+type Poster struct {
+	ImageURL  string    `json:"imageUrl" firestore:"imageUrl"`
+	Title     string    `json:"title" firestore:"title"`
+	IsActive  bool      `json:"isActive" firestore:"isActive"`
+	UpdatedAt time.Time `json:"updatedAt" firestore:"updatedAt"`
+	UpdatedBy string    `json:"updatedBy,omitempty" firestore:"updatedBy,omitempty"`
+}
+
+type SavePosterRequest struct {
+	ImageURL string `json:"imageUrl"`
+	Title    string `json:"title"`
+	IsActive *bool  `json:"isActive"`
+}
+
+
+================================================================================
+FILE: backend-mitra-media/models/user.go
+================================================================================
+package models
+
+import "time"
+
+type UserRole string
+
+const (
+	RoleAdmin      UserRole = "admin"
+	RoleLeader     UserRole = "leader"
+	RoleTechnician UserRole = "technician"
+)
+
+type User struct {
+	ID             string    `json:"id" firestore:"id"`
+	Username       string    `json:"username" firestore:"username"`
+	PasswordHash   string    `json:"-" firestore:"passwordHash"`
+	FullName       string    `json:"fullName" firestore:"fullName"`
+	Role           UserRole  `json:"role" firestore:"role"`
+	TechnicianTeam string    `json:"technicianTeam,omitempty" firestore:"technicianTeam,omitempty"`
+	Email          string    `json:"email,omitempty" firestore:"email,omitempty"`
+	IsActive       bool      `json:"isActive" firestore:"isActive"`
+	LastLoginAt    time.Time `json:"lastLoginAt,omitempty" firestore:"lastLoginAt,omitempty"`
+	CreatedAt      time.Time `json:"createdAt" firestore:"createdAt"`
+	UpdatedAt      time.Time `json:"updatedAt" firestore:"updatedAt"`
+}
+
+type LoginRequest struct {
+	Username string `json:"username"`
+	UserID   string `json:"userId"` // Alias untuk kompatibilitas field input ID Pengguna di Flutter
+	Password string `json:"password"`
+}
+
+type RegisterRequest struct {
+	Username       string   `json:"username"`
+	Password       string   `json:"password"`
+	FullName       string   `json:"fullName"`
+	Email          string   `json:"email"`
+	Role           UserRole `json:"role"`
+	TechnicianTeam string   `json:"technicianTeam"`
+}
+
+type CreateUserRequest struct {
+	Username       string   `json:"username"`
+	Password       string   `json:"password"`
+	FullName       string   `json:"fullName"`
+	Role           UserRole `json:"role"`
+	TechnicianTeam string   `json:"technicianTeam"`
+	Email          string   `json:"email"`
+	IsActive       *bool    `json:"isActive"`
+}
+
+type UpdateUserRequest struct {
+	FullName       string   `json:"fullName"`
+	Role           UserRole `json:"role"`
+	TechnicianTeam string   `json:"technicianTeam"`
+	Password       string   `json:"password"`
+	Email          string   `json:"email"`
+	IsActive       *bool    `json:"isActive"`
+}
+
+type ChangePasswordRequest struct {
+	OldPassword string `json:"oldPassword"`
+	NewPassword string `json:"newPassword"`
+}
+
+
+================================================================================
+FILE: backend-mitra-media/services/auth_service.go
+================================================================================
+package services
+
+import (
+	"backend-mitra-media/config"
+	"backend-mitra-media/models"
+	"context"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"log"
+	"os"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/firestore"
+	"golang.org/x/crypto/bcrypt"
+	"google.golang.org/api/iterator"
+)
+
+type AuthClaims struct {
+	UserID         string          `json:"userId"`
+	Username       string          `json:"username"`
+	FullName       string          `json:"fullName"`
+	Role           models.UserRole `json:"role"`
+	TechnicianTeam string          `json:"technicianTeam,omitempty"`
+	ExpiresAt      int64           `json:"exp"`
+}
+
+type AuthService struct {
+	secretKey []byte
+	tokenTTL  time.Duration
+}
+
+func NewAuthService() *AuthService {
+	secret := strings.TrimSpace(os.Getenv("JWT_SECRET"))
+	if secret == "" {
+		secret = strings.TrimSpace(os.Getenv("ADMIN_API_KEY"))
+	}
+	if secret == "" {
+		secret = "dev-local-only-key-32chars!"
+	}
+
+	return &AuthService{
+		secretKey: []byte(secret),
+		tokenTTL:  24 * time.Hour,
+	}
+}
+
+func (s *AuthService) GenerateToken(user *models.User) (string, error) {
+	claims := AuthClaims{
+		UserID:         user.ID,
+		Username:       user.Username,
+		FullName:       user.FullName,
+		Role:           user.Role,
+		TechnicianTeam: user.TechnicianTeam,
+		ExpiresAt:      time.Now().Add(s.tokenTTL).Unix(),
+	}
+
+	payloadBytes, err := json.Marshal(claims)
+	if err != nil {
+		return "", err
+	}
+
+	encodedPayload := base64.RawURLEncoding.EncodeToString(payloadBytes)
+	mac := hmac.New(sha256.New, s.secretKey)
+	_, _ = mac.Write([]byte(encodedPayload))
+	signature := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
+
+	return encodedPayload + "." + signature, nil
+}
+
+func (s *AuthService) VerifyToken(token string) (*AuthClaims, error) {
+	parts := strings.Split(strings.TrimSpace(token), ".")
+	if len(parts) != 2 {
+		return nil, errors.New("format token tidak valid")
+	}
+
+	encodedPayload, encodedSig := parts[0], parts[1]
+	mac := hmac.New(sha256.New, s.secretKey)
+	_, _ = mac.Write([]byte(encodedPayload))
+	expectedSig := mac.Sum(nil)
+
+	actualSig, err := base64.RawURLEncoding.DecodeString(encodedSig)
+	if err != nil || !hmac.Equal(actualSig, expectedSig) {
+		return nil, errors.New("tanda tangan token tidak valid")
+	}
+
+	payloadBytes, err := base64.RawURLEncoding.DecodeString(encodedPayload)
+	if err != nil {
+		return nil, errors.New("payload token rusak")
+	}
+
+	var claims AuthClaims
+	if err := json.Unmarshal(payloadBytes, &claims); err != nil {
+		return nil, errors.New("gagal membaca klaim token")
+	}
+
+	if time.Now().Unix() > claims.ExpiresAt {
+		return nil, errors.New("sesi login telah berakhir, silakan login ulang")
+	}
+
+	return &claims, nil
+}
+
+// SeedDefaultUsers membuat 5 akun bawaan jika koleksi "users" di Firestore masih kosong
+func (s *AuthService) SeedDefaultUsers(ctx context.Context) error {
+	iter := config.FirestoreClient.Collection("users").Limit(1).Documents(ctx)
+	defer iter.Stop()
+
+	_, err := iter.Next()
+	if err != iterator.Done {
+		return err
+	}
+
+	defaultPassword := strings.TrimSpace(os.Getenv("DEFAULT_STAFF_PASSWORD"))
+	if defaultPassword == "" {
+		defaultPassword = "mimeda2026"
+		log.Println("[WARNING] DEFAULT_STAFF_PASSWORD kosong, menggunakan password awal bawaan untuk seeding akun.")
+	}
+
+	hashed, err := bcrypt.GenerateFromPassword([]byte(defaultPassword), bcrypt.DefaultCost)
+	if err != nil {
+		return err
+	}
+
+	now := time.Now()
+	defaults := []models.User{
+		{
+			ID:           "USR-ADMIN-01",
+			Username:     "admin",
+			PasswordHash: string(hashed),
+			FullName:     "Admin Dispatcher",
+			Role:         models.RoleAdmin,
+			IsActive:     true,
+			CreatedAt:    now,
+			UpdatedAt:    now,
+		},
+		{
+			ID:           "USR-LEADER-01",
+			Username:     "leader",
+			PasswordHash: string(hashed),
+			FullName:     "Leader Lapangan",
+			Role:         models.RoleLeader,
+			IsActive:     true,
+			CreatedAt:    now,
+			UpdatedAt:    now,
+		},
+		{
+			ID:             "USR-TEK-ALPHA",
+			Username:       "tek_alpha",
+			PasswordHash:   string(hashed),
+			FullName:       "Tim Alpha (Budi & Doni)",
+			Role:           models.RoleTechnician,
+			TechnicianTeam: "Tim Alpha (Budi & Doni)",
+			IsActive:       true,
+			CreatedAt:      now,
+			UpdatedAt:      now,
+		},
+		{
+			ID:             "USR-TEK-BETA",
+			Username:       "tek_beta",
+			PasswordHash:   string(hashed),
+			FullName:       "Tim Beta (Agus & Rian)",
+			Role:           models.RoleTechnician,
+			TechnicianTeam: "Tim Beta (Agus & Rian)",
+			IsActive:       true,
+			CreatedAt:      now,
+			UpdatedAt:      now,
+		},
+		{
+			ID:             "USR-TEK-GAMMA",
+			Username:       "tek_gamma",
+			PasswordHash:   string(hashed),
+			FullName:       "Tim Gamma (Eko & Fajar)",
+			Role:           models.RoleTechnician,
+			TechnicianTeam: "Tim Gamma (Eko & Fajar)",
+			IsActive:       true,
+			CreatedAt:      now,
+			UpdatedAt:      now,
+		},
+	}
+
+	for _, u := range defaults {
+		if _, err := config.FirestoreClient.Collection("users").Doc(u.ID).Set(ctx, u); err != nil {
+			return err
+		}
+	}
+
+	log.Println("[OK] Berhasil membuat 5 akun default (admin, leader, tek_alpha, tek_beta, tek_gamma).")
+	return nil
+}
+
+func (s *AuthService) Authenticate(ctx context.Context, username, password string) (*models.User, string, error) {
+	cleanUsername := strings.ToLower(strings.TrimSpace(username))
+	if cleanUsername == "" || password == "" {
+		return nil, "", errors.New("ID pengguna dan kata sandi wajib diisi")
+	}
+
+	iter := config.FirestoreClient.Collection("users").
+		Where("username", "==", cleanUsername).
+		Limit(1).
+		Documents(ctx)
+	defer iter.Stop()
+
+	doc, err := iter.Next()
+	if err == iterator.Done {
+		return nil, "", errors.New("ID pengguna atau kata sandi salah")
+	}
+	if err != nil {
+		return nil, "", err
+	}
+
+	var user models.User
+	if err := doc.DataTo(&user); err != nil {
+		return nil, "", err
+	}
+	if user.ID == "" {
+		user.ID = doc.Ref.ID
+	}
+
+	if !user.IsActive {
+		return nil, "", errors.New("akun dinonaktifkan, hubungi Admin")
+	}
+
+	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)); err != nil {
+		return nil, "", errors.New("ID pengguna atau kata sandi salah")
+	}
+
+	now := time.Now()
+	_, _ = doc.Ref.Update(ctx, []firestore.Update{
+		{Path: "lastLoginAt", Value: now},
+		{Path: "updatedAt", Value: now},
+	})
+	user.LastLoginAt = now
+
+	token, err := s.GenerateToken(&user)
+	if err != nil {
+		return nil, "", err
+	}
+
+	return &user, token, nil
+}
+
+func (s *AuthService) GetUserByID(ctx context.Context, id string) (*models.User, error) {
+	doc, err := config.FirestoreClient.Collection("users").Doc(id).Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var user models.User
+	if err := doc.DataTo(&user); err != nil {
+		return nil, err
+	}
+	if user.ID == "" {
+		user.ID = doc.Ref.ID
+	}
+	return &user, nil
+}
+
+func (s *AuthService) GetAllUsers(ctx context.Context) ([]models.User, error) {
+	iter := config.FirestoreClient.Collection("users").Documents(ctx)
+	defer iter.Stop()
+
+	users := []models.User{}
+	for {
+		doc, err := iter.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+
+		var u models.User
+		if err := doc.DataTo(&u); err != nil {
+			continue
+		}
+		if u.ID == "" {
+			u.ID = doc.Ref.ID
+		}
+		users = append(users, u)
+	}
+	return users, nil
+}
+
+func (s *AuthService) CreateUser(ctx context.Context, req models.CreateUserRequest) (*models.User, error) {
+	cleanUsername := strings.ToLower(strings.TrimSpace(req.Username))
+	if len(cleanUsername) < 3 || len(cleanUsername) > 40 {
+		return nil, errors.New("username harus 3-40 karakter")
+	}
+	if len(req.Password) < 6 {
+		return nil, errors.New("kata sandi minimal 6 karakter")
+	}
+	existingIter := config.FirestoreClient.Collection("users").
+		Where("username", "==", cleanUsername).
+		Limit(1).
+		Documents(ctx)
+	defer existingIter.Stop()
+	if _, err := existingIter.Next(); err != iterator.Done {
+		return nil, errors.New("username sudah digunakan")
+	}
+	hashed, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
+	if err != nil {
+		return nil, err
+	}
+	isActive := true
+	if req.IsActive != nil {
+		isActive = *req.IsActive
+	}
+	now := time.Now()
+	user := models.User{
+		ID:             fmt.Sprintf("USR-%d", now.UnixNano()),
+		Username:       cleanUsername,
+		PasswordHash:   string(hashed),
+		FullName:       req.FullName,
+		Role:           req.Role,
+		TechnicianTeam: req.TechnicianTeam,
+		Email:          strings.TrimSpace(req.Email),
+		IsActive:       isActive,
+		CreatedAt:      now,
+		UpdatedAt:      now,
+	}
+	if _, err := config.FirestoreClient.Collection("users").Doc(user.ID).Set(ctx, user); err != nil {
+		return nil, err
+	}
+	return &user, nil
+}
+
+func (s *AuthService) UpdateUser(ctx context.Context, id string, req models.UpdateUserRequest) error {
+	updates := []firestore.Update{
+		{Path: "updatedAt", Value: time.Now()},
+	}
+	if req.FullName != "" {
+		updates = append(updates, firestore.Update{Path: "fullName", Value: req.FullName})
+	}
+	if req.Role != "" {
+		updates = append(updates, firestore.Update{Path: "role", Value: req.Role})
+	}
+	if req.TechnicianTeam != "" {
+		updates = append(updates, firestore.Update{Path: "technicianTeam", Value: req.TechnicianTeam})
+	}
+	if req.Email != "" {
+		updates = append(updates, firestore.Update{Path: "email", Value: strings.TrimSpace(req.Email)})
+	}
+	if req.IsActive != nil {
+		updates = append(updates, firestore.Update{Path: "isActive", Value: *req.IsActive})
+	}
+	if req.Password != "" {
+		if len(req.Password) < 6 {
+			return errors.New("kata sandi baru minimal 6 karakter")
+		}
+		hashed, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
+		if err != nil {
+			return err
+		}
+		updates = append(updates, firestore.Update{Path: "passwordHash", Value: string(hashed)})
+	}
+	_, err := config.FirestoreClient.Collection("users").Doc(id).Update(ctx, updates)
+	return err
+}
+
+func (s *AuthService) DeleteUser(ctx context.Context, id string) error {
+	docRef := config.FirestoreClient.Collection("users").Doc(id)
+	if _, err := docRef.Get(ctx); err != nil {
+		return err
+	}
+	_, err := docRef.Delete(ctx)
+	return err
+}
+
+
+================================================================================
+FILE: backend-mitra-media/services/customer_service.go
+================================================================================
+package services
+
+import (
+	"context"
+	"fmt"
+	"math"
+	"strings"
+	"time"
+
+	"backend-mitra-media/config"
+	"backend-mitra-media/models"
+
+	"cloud.google.com/go/firestore"
+	"google.golang.org/api/iterator"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+type CustomerService struct{}
+
+func NewCustomerService() *CustomerService {
+	return &CustomerService{}
+}
+
+func (s *CustomerService) RegisterCustomerWithCode(ctx context.Context, customer *models.Customer) (string, error) {
+	now := time.Now()
+	counterDocID := fmt.Sprintf("reg_%d%02d", now.Year(), now.Month())
+	prefix := fmt.Sprintf("MMD-%d%02d", now.Year(), now.Month())
+
+	err := config.FirestoreClient.RunTransaction(ctx, func(ctx context.Context, tx *firestore.Transaction) error {
+		counterRef := config.FirestoreClient.Collection("counters").Doc(counterDocID)
+		doc, err := tx.Get(counterRef)
+
+		var sequence int64 = 1
+		if err != nil {
+			if status.Code(err) != codes.NotFound {
+				return err
+			}
+		} else if val, err := doc.DataAt("lastSeq"); err == nil {
+			if lastSeq, ok := val.(int64); ok {
+				sequence = lastSeq + 1
+			}
+		}
+
+		customer.RegistrationCode = fmt.Sprintf("%s-%03d", prefix, sequence)
+
+		if err := tx.Set(counterRef, map[string]interface{}{
+			"lastSeq":   sequence,
+			"updatedAt": now,
+		}, firestore.MergeAll); err != nil {
+			return err
+		}
+
+		customerRef := config.FirestoreClient.Collection("customers").Doc(customer.ID)
+		return tx.Set(customerRef, customer)
+	})
+
+	if err != nil {
+		return "", err
+	}
+	return customer.RegistrationCode, nil
+}
+
+func (s *CustomerService) RegisterCustomer(ctx context.Context, customer models.Customer) error {
+	_, err := config.FirestoreClient.Collection("customers").Doc(customer.ID).Set(ctx, customer)
+	return err
+}
+
+func (s *CustomerService) GetAllCustomers(ctx context.Context) ([]models.Customer, error) {
+	iter := config.FirestoreClient.Collection("customers").
+		OrderBy("createdAt", firestore.Desc).
+		Documents(ctx)
+	defer iter.Stop()
+
+	customers := []models.Customer{}
+	for {
+		doc, err := iter.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		var customer models.Customer
+		if err := doc.DataTo(&customer); err != nil {
+			continue
+		}
+
+		if customer.IsDeleted {
+			continue
+		}
+
+		if customer.ID == "" {
+			customer.ID = doc.Ref.ID
+		}
+
+		customers = append(customers, customer)
+	}
+	return customers, nil
+}
+
+func (s *CustomerService) GetCustomerById(ctx context.Context, id string) (*models.Customer, error) {
+	doc, err := config.FirestoreClient.Collection("customers").Doc(id).Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var customer models.Customer
+	if err := doc.DataTo(&customer); err != nil {
+		return nil, err
+	}
+	if customer.ID == "" {
+		customer.ID = doc.Ref.ID
+	}
+	return &customer, nil
+}
+
+func (s *CustomerService) GetCustomerByRegistrationCode(ctx context.Context, code string) (*models.Customer, error) {
+	query := config.FirestoreClient.Collection("customers").
+		Where("registrationCode", "==", strings.TrimSpace(code)).
+		Limit(1)
+	iter := query.Documents(ctx)
+	defer iter.Stop()
+
+	doc, err := iter.Next()
+	if err == iterator.Done {
+		return nil, fmt.Errorf("kode registrasi tidak ditemukan")
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	var customer models.Customer
+	if err := doc.DataTo(&customer); err != nil {
+		return nil, err
+	}
+
+	if customer.IsDeleted {
+		return nil, fmt.Errorf("kode registrasi tidak ditemukan")
+	}
+
+	if customer.ID == "" {
+		customer.ID = doc.Ref.ID
+	}
+
+	return &customer, nil
+}
+
+func (s *CustomerService) GetCustomerByPhoneNumber(ctx context.Context, phone string) (*models.Customer, error) {
+	cleanPhone := strings.TrimSpace(phone)
+	variants := []string{cleanPhone}
+	if strings.HasPrefix(cleanPhone, "08") {
+		variants = append(variants, "62"+cleanPhone[1:], "+62"+cleanPhone[1:])
+	}
+
+	query := config.FirestoreClient.Collection("customers").
+		Where("phoneNumber", "in", variants)
+	iter := query.Documents(ctx)
+	defer iter.Stop()
+
+	customers := []models.Customer{}
+	for {
+		doc, err := iter.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+
+		var customer models.Customer
+		if err := doc.DataTo(&customer); err != nil {
+			continue
+		}
+
+		if customer.IsDeleted {
+			continue
+		}
+
+		if customer.ID == "" {
+			customer.ID = doc.Ref.ID
+		}
+
+		customers = append(customers, customer)
+	}
+
+	if len(customers) == 0 {
+		return nil, fmt.Errorf("nomor HP tidak ditemukan")
+	}
+
+	latest := customers[0]
+	for i := 1; i < len(customers); i++ {
+		if customers[i].CreatedAt.After(latest.CreatedAt) {
+			latest = customers[i]
+		}
+	}
+
+	return &latest, nil
+}
+
+// Update field-field tertentu
+func (s *CustomerService) UpdateCustomerFields(ctx context.Context, id string, updates map[string]interface{}) error {
+	updates["updatedAt"] = time.Now()
+
+	var firestoreUpdates []firestore.Update
+	for key, value := range updates {
+		firestoreUpdates = append(firestoreUpdates, firestore.Update{
+			Path:  key,
+			Value: value,
+		})
+	}
+
+	_, err := config.FirestoreClient.Collection("customers").Doc(id).Update(ctx, firestoreUpdates)
+	return err
+}
+
+func (s *CustomerService) GetCustomersByTechnician(ctx context.Context, technicianName string) ([]models.Customer, error) {
+	cleanName := strings.ToLower(strings.TrimSpace(technicianName))
+	if cleanName == "" {
+		return []models.Customer{}, nil
+	}
+	canonicalName, ok := s.ResolveTechnicianNames(ctx, technicianName)
+	if ok {
+		cleanName = strings.ToLower(strings.TrimSpace(canonicalName))
+		parts := strings.Split(cleanName, ",")
+		if len(parts) > 0 {
+			cleanName = strings.TrimSpace(parts[0])
+		}
+	}
+	// Ambil semua customer tanpa filter isDeleted di query Firestore.
+	// Field isDeleted mungkin tidak ada di dokumen lama (karena omitempty),
+	// sehingga Where("isDeleted", "==", false) tidak akan match.
+	// Filtering dilakukan di Go code di bawah.
+	iter := config.FirestoreClient.Collection("customers").
+		OrderBy("createdAt", firestore.Desc).
+		Documents(ctx)
+	defer iter.Stop()
+	customers := []models.Customer{}
+	for {
+		doc, err := iter.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		var customer models.Customer
+		if err := doc.DataTo(&customer); err != nil {
+			continue
+		}
+		if customer.IsDeleted {
+			continue
+		}
+		if customer.ID == "" {
+			customer.ID = doc.Ref.ID
+		}
+		assignedRaw := strings.ToLower(strings.TrimSpace(customer.AssignedTechnician))
+		if assignedRaw == "" {
+			continue
+		}
+		assignedParts := strings.Split(assignedRaw, ",")
+		matched := false
+		for _, part := range assignedParts {
+			trimmed := strings.TrimSpace(part)
+			if trimmed == "" {
+				continue
+			}
+			if trimmed == cleanName ||
+				strings.Contains(trimmed, cleanName) ||
+				strings.Contains(cleanName, trimmed) {
+				matched = true
+				break
+			}
+		}
+		if matched {
+			customers = append(customers, customer)
+		}
+	}
+	return customers, nil
+}
+
+type odpLocation struct {
+	Code      string  `firestore:"code"`
+	Latitude  float64 `firestore:"latitude"`
+	Longitude float64 `firestore:"longitude"`
+	IsActive  bool    `firestore:"isActive"`
+}
+
+func haversineMeters(lat1, lon1, lat2, lon2 float64) float64 {
+	const earthRadiusM = 6371000.0
+	dLat := (lat2 - lat1) * math.Pi / 180.0
+	dLon := (lon2 - lon1) * math.Pi / 180.0
+	a := math.Sin(dLat/2)*math.Sin(dLat/2) +
+		math.Cos(lat1*math.Pi/180.0)*math.Cos(lat2*math.Pi/180.0)*
+			math.Sin(dLon/2)*math.Sin(dLon/2)
+	c := 2 * math.Atan2(math.Sqrt(a), math.Sqrt(1-a))
+	return earthRadiusM * c
+}
+
+// FindNearestODP mencari ODP terdekat menggunakan rumus Haversine dari koleksi Firestore "odps"
+// dengan fallback ke daftar ODP default jika koleksi kosong atau tidak dapat diakses.
+func (s *CustomerService) FindNearestODP(ctx context.Context, lat, lng float64) (string, int) {
+	defaultODPs := []odpLocation{
+		{Code: "ODP-CKD-01", Latitude: -6.1972, Longitude: 106.3512, IsActive: true},
+		{Code: "ODP-CKD-02", Latitude: -6.2015, Longitude: 106.3480, IsActive: true},
+		{Code: "ODP-SRG-01", Latitude: -6.1103, Longitude: 106.1640, IsActive: true},
+		{Code: "ODP-WRK-01", Latitude: -6.1850, Longitude: 106.2900, IsActive: true},
+	}
+
+	var candidates []odpLocation
+	iter := config.FirestoreClient.Collection("odps").Documents(ctx)
+	defer iter.Stop()
+	for {
+		doc, err := iter.Next()
+		if err != nil {
+			break
+		}
+		var o odpLocation
+		if err := doc.DataTo(&o); err != nil {
+			continue
+		}
+		if !o.IsActive || o.Code == "" {
+			continue
+		}
+		candidates = append(candidates, o)
+	}
+
+	if len(candidates) == 0 {
+		candidates = defaultODPs
+	}
+
+	bestCode := candidates[0].Code
+	bestDist := haversineMeters(lat, lng, candidates[0].Latitude, candidates[0].Longitude)
+	for _, o := range candidates[1:] {
+		d := haversineMeters(lat, lng, o.Latitude, o.Longitude)
+		if d < bestDist {
+			bestDist = d
+			bestCode = o.Code
+		}
+	}
+
+	return bestCode, int(math.Round(bestDist))
+}
+
+func (s *CustomerService) ResolveTechnicianNames(ctx context.Context, rawInput string) (string, bool) {
+	trimmed := strings.TrimSpace(rawInput)
+	if trimmed == "" {
+		return "", false
+	}
+
+	parts := strings.Split(trimmed, ",")
+	var resolvedNames []string
+
+	// Ambil semua teknisi aktif sekali saja untuk efisiensi query (hindari N+1 query)
+	iter := config.FirestoreClient.Collection("users").
+		Where("role", "==", string(models.RoleTechnician)).
+		Where("isActive", "==", true).
+		Documents(ctx)
+	defer iter.Stop()
+
+	var activeTechnicians []models.User
+	for {
+		doc, err := iter.Next()
+		if err != nil {
+			break
+		}
+		var u models.User
+		if err := doc.DataTo(&u); err != nil {
+			continue
+		}
+		activeTechnicians = append(activeTechnicians, u)
+	}
+
+	// Validasi setiap nama individual yang dipisahkan koma
+	for _, part := range parts {
+		name := strings.TrimSpace(part)
+		if name == "" {
+			continue
+		}
+
+		found := false
+		lowerName := strings.ToLower(name)
+		for _, u := range activeTechnicians {
+			fullName := strings.TrimSpace(u.FullName)
+			username := strings.TrimSpace(u.Username)
+			legacyTeam := strings.TrimSpace(u.TechnicianTeam)
+
+			// Cocokkan dengan FullName, Username, atau TechnicianTeam (legacy compatibility)
+			if strings.EqualFold(lowerName, fullName) ||
+				strings.EqualFold(lowerName, username) ||
+				(legacyTeam != "" && strings.EqualFold(lowerName, legacyTeam)) {
+				// Gunakan FullName sebagai canonical name
+				if fullName != "" {
+					resolvedNames = append(resolvedNames, fullName)
+				} else if username != "" {
+					resolvedNames = append(resolvedNames, username)
+				}
+				found = true
+				break
+			}
+		}
+
+		if !found {
+			// Jika salah satu nama tidak ditemukan di DB, tolak seluruh request
+			return "", false
+		}
+	}
+
+	if len(resolvedNames) == 0 {
+		return "", false
+	}
+	return strings.Join(resolvedNames, ", "), true
+}
+
+
+================================================================================
+FILE: backend-mitra-media/services/notification_service.go
+================================================================================
+package services
+
+import (
+	"context"
+	"log"
+	"regexp"
+	"strings"
+	"time"
+
+	"backend-mitra-media/config"
+
+	"firebase.google.com/go/v4/messaging"
+)
+
+type NotificationService struct{}
+
+func NewNotificationService() *NotificationService {
+	return &NotificationService{}
+}
+
+// SendToTopic mengirim notifikasi ke FCM Topic dengan retry mechanism.
+func (s *NotificationService) SendToTopic(topic, title, body string, data map[string]string) {
+	go func() {
+		const maxRetries = 3
+		const retryDelay = 2 * time.Second
+
+		for attempt := 1; attempt <= maxRetries; attempt++ {
+			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+
+			client, err := config.FirebaseApp.Messaging(ctx)
+			if err != nil {
+				log.Printf("[ERROR] FCM Client init (attempt %d/%d, topic=%s): %v",
+					attempt, maxRetries, topic, err)
+				cancel()
+				if attempt < maxRetries {
+					time.Sleep(retryDelay)
+					continue
+				}
+				return
+			}
+
+			message := &messaging.Message{
+				Notification: &messaging.Notification{
+					Title: title,
+					Body:  body,
+				},
+				Data:  data,
+				Topic: topic,
+			}
+
+			response, err := client.Send(ctx, message)
+			cancel()
+
+			if err != nil {
+				log.Printf("[ERROR] FCM Send (attempt %d/%d, topic=%s): %v",
+					attempt, maxRetries, topic, err)
+				if attempt < maxRetries {
+					time.Sleep(retryDelay)
+					continue
+				}
+				log.Printf("[FATAL] FCM failed after %d attempts to topic %s",
+					maxRetries, topic)
+				return
+			}
+
+			log.Printf("[OK] FCM Sent to %s (attempt %d): %s",
+				topic, attempt, response)
+			return
+		}
+	}()
+}
+
+// GetTechnicianTopics menghasilkan daftar topic FCM dari string comma-separated
+// berisi nama teknisi individual.
+// Contoh: "Budi Santoso, Candra" → ["tech-budi-santoso", "tech-candra"]
+func GetTechnicianTopics(assignedTechnician string) []string {
+	trimmed := strings.TrimSpace(assignedTechnician)
+	if trimmed == "" {
+		return []string{"role-technician"}
+	}
+
+	parts := strings.Split(trimmed, ",")
+	topicSet := make(map[string]bool)
+	re := regexp.MustCompile(`[^a-z0-9]+`)
+
+	for _, part := range parts {
+		name := strings.ToLower(strings.TrimSpace(part))
+		if name == "" {
+			continue
+		}
+
+		slug := re.ReplaceAllString(name, "-")
+		slug = strings.Trim(slug, "-")
+		if slug == "" {
+			continue
+		}
+		if len(slug) > 48 {
+			slug = slug[:48]
+			slug = strings.TrimRight(slug, "-")
+		}
+
+		topicSet["tech-"+slug] = true
+	}
+
+	if len(topicSet) == 0 {
+		return []string{"role-technician"}
+	}
+
+	topics := make([]string, 0, len(topicSet))
+	for t := range topicSet {
+		topics = append(topics, t)
+	}
+	return topics
+}
+
+
+================================================================================
+FILE: backend-mitra-media/services/package_services.go
+================================================================================
+package services
+
+import (
+	"backend-mitra-media/config"
+	"backend-mitra-media/models"
+	"context"
+	"fmt"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/firestore"
+	"google.golang.org/api/iterator"
+)
+
+type PackageService struct{}
+
+func NewPackageService() *PackageService {
+	return &PackageService{}
+}
+
+func formatThousands(n int) string {
+	s := strconv.Itoa(n)
+	if len(s) <= 3 {
+		return s
+	}
+	var parts []string
+	for len(s) > 3 {
+		parts = append([]string{s[len(s)-3:]}, parts...)
+		s = s[:len(s)-3]
+	}
+	if s != "" {
+		parts = append([]string{s}, parts...)
+	}
+	return strings.Join(parts, ".")
+}
+
+func formatRupiahID(amount int) string {
+	if amount < 0 {
+		return fmt.Sprintf("-Rp %s", formatThousands(-amount))
+	}
+	return fmt.Sprintf("Rp %s", formatThousands(amount))
+}
+
+func enrichPackageFields(pkg *models.Package) {
+	if pkg == nil {
+		return
+	}
+	if pkg.SpeedMbps == 0 && pkg.Speed > 0 {
+		pkg.SpeedMbps = pkg.Speed
+	}
+	if pkg.Speed == 0 && pkg.SpeedMbps > 0 {
+		pkg.Speed = pkg.SpeedMbps
+	}
+	if pkg.SpeedLabel == "" {
+		pkg.SpeedLabel = formatDefaultSpeedLabel(pkg.Speed)
+	}
+	if pkg.Features == nil {
+		pkg.Features = []string{}
+	}
+	pkg.FormattedPrice = formatRupiahID(pkg.Price)
+}
+
+func sortPackages(packages []models.Package) {
+	sort.Slice(packages, func(i, j int) bool {
+		orderI := packages[i].SortOrder
+		orderJ := packages[j].SortOrder
+		if orderI > 0 && orderJ > 0 && orderI != orderJ {
+			return orderI < orderJ
+		}
+		if packages[i].Speed != packages[j].Speed {
+			return packages[i].Speed < packages[j].Speed
+		}
+		return packages[i].Price < packages[j].Price
+	})
+}
+
+func (s *PackageService) GetPackageByID(id string, activeOnly bool) (*models.Package, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	doc, err := config.FirestoreClient.Collection("packages").Doc(id).Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var pkg models.Package
+	if err := doc.DataTo(&pkg); err != nil {
+		return nil, err
+	}
+
+	if pkg.ID == "" {
+		pkg.ID = doc.Ref.ID
+	}
+	enrichPackageFields(&pkg)
+
+	if activeOnly && !pkg.IsActive {
+		return nil, fmt.Errorf("paket tidak aktif")
+	}
+
+	return &pkg, nil
+}
+
+func (s *PackageService) GetPackageByName(name string, activeOnly bool) (*models.Package, error) {
+	cleanName := strings.TrimSpace(name)
+	if cleanName == "" {
+		return nil, fmt.Errorf("nama paket kosong")
+	}
+	var pkgs []models.Package
+	var err error
+	if activeOnly {
+		pkgs, err = s.GetActivePackages()
+	} else {
+		pkgs, err = s.GetAllPackages()
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	// ✅ LEVEL 1: Exact match (prioritas tertinggi)
+	for _, pkg := range pkgs {
+		if strings.EqualFold(pkg.ID, cleanName) || strings.EqualFold(pkg.Name, cleanName) {
+			return &pkg, nil
+		}
+	}
+
+	// ✅ LEVEL 2: Parse format frontend "Nama Paket (Speed) - Rp Harga/bln"
+	//    Contoh: "Mi-Home 50 (50 Mbps) - Rp 250.000/bln" → "Mi-Home 50"
+	parsedName := extractPackageName(cleanName)
+	if parsedName != "" && parsedName != cleanName {
+		for _, pkg := range pkgs {
+			if strings.EqualFold(pkg.Name, parsedName) {
+				return &pkg, nil
+			}
+		}
+	}
+
+	// ✅ LEVEL 3: Contains match (fallback terakhir)
+	lowerInput := strings.ToLower(cleanName)
+	for _, pkg := range pkgs {
+		lowerPkgName := strings.ToLower(pkg.Name)
+		if lowerPkgName != "" && strings.Contains(lowerInput, lowerPkgName) {
+			return &pkg, nil
+		}
+	}
+
+	return nil, fmt.Errorf("paket tidak ditemukan")
+}
+
+func extractPackageName(raw string) string {
+	// Pola 1: "Nama (Speed) - Rp ..."
+	if idx := strings.Index(raw, " ("); idx > 0 {
+		return strings.TrimSpace(raw[:idx])
+	}
+	// Pola 2: "Nama - Rp ..."
+	lower := strings.ToLower(raw)
+	if idx := strings.Index(lower, " - rp"); idx > 0 {
+		return strings.TrimSpace(raw[:idx])
+	}
+	// Pola 3: "Nama（Speed）..." (kurung siku full-width)
+	if idx := strings.Index(raw, "（"); idx > 0 {
+		return strings.TrimSpace(raw[:idx])
+	}
+	return ""
+}
+
+func formatDefaultSpeedLabel(speedMbps int) string {
+	if speedMbps >= 1000 {
+		gbps := float64(speedMbps) / 1000.0
+		return fmt.Sprintf("%g Gbps", gbps)
+	}
+	if speedMbps > 0 {
+		return fmt.Sprintf("%d Mbps", speedMbps)
+	}
+	return ""
+}
+
+// GET PUBLIC - Ambil hanya paket yang aktif untuk website pelanggan
+func (s *PackageService) GetActivePackages() ([]models.Package, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	iter := config.FirestoreClient.Collection("packages").Documents(ctx)
+	defer iter.Stop()
+
+	packages := []models.Package{}
+	for {
+		doc, err := iter.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+
+		var pkg models.Package
+		if err := doc.DataTo(&pkg); err != nil {
+			continue
+		}
+		if pkg.ID == "" {
+			pkg.ID = doc.Ref.ID
+		}
+		enrichPackageFields(&pkg)
+
+		if pkg.IsActive {
+			packages = append(packages, pkg)
+		}
+	}
+
+	sortPackages(packages)
+	return packages, nil
+}
+
+// GET ADMIN - Ambil semua paket (aktif & nonaktif) untuk aplikasi admin
+func (s *PackageService) GetAllPackages() ([]models.Package, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	iter := config.FirestoreClient.Collection("packages").Documents(ctx)
+	defer iter.Stop()
+
+	packages := []models.Package{}
+	for {
+		doc, err := iter.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+
+		var pkg models.Package
+		if err := doc.DataTo(&pkg); err != nil {
+			continue
+		}
+		if pkg.ID == "" {
+			pkg.ID = doc.Ref.ID
+		}
+		enrichPackageFields(&pkg)
+		packages = append(packages, pkg)
+	}
+
+	sortPackages(packages)
+	return packages, nil
+}
+
+// CREATE - Tambah paket baru
+func (s *PackageService) CreatePackage(req models.CreatePackageRequest) (*models.Package, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	id := fmt.Sprintf("PKG-%d", time.Now().UnixNano())
+
+	speedVal, _ := req.Speed.(int)
+	speedLabel := req.SpeedLabel
+	if speedLabel == "" {
+		speedLabel = formatDefaultSpeedLabel(speedVal)
+	}
+
+	isActive := true
+	if req.IsActive != nil {
+		isActive = *req.IsActive
+	}
+	isPopular := false
+	if req.IsPopular != nil {
+		isPopular = *req.IsPopular
+	}
+	isPromo := false
+	if req.IsPromo != nil {
+		isPromo = *req.IsPromo
+	}
+	sortOrder := speedVal
+	if req.SortOrder != nil && *req.SortOrder > 0 {
+		sortOrder = *req.SortOrder
+	}
+
+	features := req.Features
+	if features == nil {
+		features = []string{}
+	}
+
+	pkg := models.Package{
+		ID:          id,
+		Name:        req.Name,
+		Speed:       speedVal,
+		SpeedMbps:   speedVal,
+		SpeedLabel:  speedLabel,
+		Price:       req.Price,
+		Description: req.Description,
+		Features:    features,
+		IsPopular:   isPopular,
+		IsPromo:     isPromo,
+		IsActive:    isActive,
+		SortOrder:   sortOrder,
+		CreatedAt:   time.Now(),
+		UpdatedAt:   time.Now(),
+	}
+
+	if _, err := config.FirestoreClient.Collection("packages").Doc(id).Set(ctx, pkg); err != nil {
+		return nil, err
+	}
+
+	enrichPackageFields(&pkg)
+	return &pkg, nil
+}
+
+// UPDATE - Perbarui paket
+func (s *PackageService) UpdatePackage(id string, req models.CreatePackageRequest) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	docRef := config.FirestoreClient.Collection("packages").Doc(id)
+
+	speedVal, _ := req.Speed.(int)
+	speedLabel := req.SpeedLabel
+	if speedLabel == "" {
+		speedLabel = formatDefaultSpeedLabel(speedVal)
+	}
+	features := req.Features
+	if features == nil {
+		features = []string{}
+	}
+
+	sortOrder := speedVal
+	if req.SortOrder != nil && *req.SortOrder > 0 {
+		sortOrder = *req.SortOrder
+	}
+
+	firestoreUpdates := []firestore.Update{
+		{Path: "name", Value: req.Name},
+		{Path: "speed", Value: speedVal},
+		{Path: "speedMbps", Value: speedVal},
+		{Path: "speedLabel", Value: speedLabel},
+		{Path: "price", Value: req.Price},
+		{Path: "description", Value: req.Description},
+		{Path: "features", Value: features},
+		{Path: "sortOrder", Value: sortOrder},
+		{Path: "updatedAt", Value: time.Now()},
+	}
+	if req.IsPopular != nil {
+		firestoreUpdates = append(firestoreUpdates, firestore.Update{
+			Path:  "isPopular",
+			Value: *req.IsPopular,
+		})
+	}
+	if req.IsPromo != nil {
+		firestoreUpdates = append(firestoreUpdates, firestore.Update{
+			Path:  "isPromo",
+			Value: *req.IsPromo,
+		})
+	}
+	if req.IsActive != nil {
+		firestoreUpdates = append(firestoreUpdates, firestore.Update{
+			Path:  "isActive",
+			Value: *req.IsActive,
+		})
+	}
+
+	_, err := docRef.Update(ctx, firestoreUpdates)
+	return err
+}
+
+// DELETE - Hapus paket secara permanen dari Firestore
+func (s *PackageService) DeletePackage(id string) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	docRef := config.FirestoreClient.Collection("packages").Doc(id)
+	if _, err := docRef.Get(ctx); err != nil {
+		return err
+	}
+	_, err := docRef.Delete(ctx)
+	return err
+}
+
+
+================================================================================
+FILE: backend-mitra-media/services/poster_service.go
+================================================================================
+package services
+
+import (
+	"backend-mitra-media/config"
+	"backend-mitra-media/models"
+	"context"
+	"time"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+type PosterService struct{}
+
+func NewPosterService() *PosterService {
+	return &PosterService{}
+}
+
+const (
+	settingsCollection = "settings"
+	posterDocID        = "promo_poster"
+)
+
+// GetPoster mengambil dokumen poster dari Firestore.
+// Jika belum ada, kembalikan Poster kosong dengan isActive=false.
+func (s *PosterService) GetPoster(ctx context.Context) (*models.Poster, error) {
+	doc, err := config.FirestoreClient.
+		Collection(settingsCollection).
+		Doc(posterDocID).
+		Get(ctx)
+	if err != nil {
+		if status.Code(err) == codes.NotFound {
+			return &models.Poster{
+				ImageURL: "",
+				Title:    "",
+				IsActive: false,
+			}, nil
+		}
+		return nil, err
+	}
+	var poster models.Poster
+	if err := doc.DataTo(&poster); err != nil {
+		return nil, err
+	}
+	return &poster, nil
+}
+
+// SavePoster menyimpan / memperbarui dokumen poster.
+func (s *PosterService) SavePoster(ctx context.Context, req models.SavePosterRequest, actor string) (*models.Poster, error) {
+	isActive := true
+	if req.IsActive != nil {
+		isActive = *req.IsActive
+	}
+
+	now := time.Now()
+	poster := models.Poster{
+		ImageURL:  req.ImageURL,
+		Title:     req.Title,
+		IsActive:  isActive,
+		UpdatedAt: now,
+		UpdatedBy: actor,
+	}
+
+	_, err := config.FirestoreClient.
+		Collection(settingsCollection).
+		Doc(posterDocID).
+		Set(ctx, poster)
+	if err != nil {
+		return nil, err
+	}
+	return &poster, nil
+}
+
+// DeletePoster menghapus dokumen poster dari Firestore.
+func (s *PosterService) DeletePoster(ctx context.Context) error {
+	_, err := config.FirestoreClient.
+		Collection(settingsCollection).
+		Doc(posterDocID).
+		Delete(ctx)
+	return err
+}
+
+
