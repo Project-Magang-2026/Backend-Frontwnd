@@ -375,7 +375,6 @@ func main() {
 
 	// Auth routes
 	app.Post("/api/auth/login", loginLimiter, authHandler.Login)
-	app.Post("/api/auth/register", registerLimiter, authHandler.Register)
 	app.Get("/api/auth/me", authenticated, authHandler.Me)
 	app.Post("/api/auth/logout", authenticated, authHandler.Logout)
 	app.Put("/api/auth/change-password", authenticated, authHandler.ChangePassword)
